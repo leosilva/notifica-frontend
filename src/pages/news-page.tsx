@@ -47,7 +47,7 @@ export function NewsPage() {
       if (data.length > 0 && !api) {
         const first = data[0];
         if (first.imagem) {
-          setBgStyle(`url(${first.imagem}) center/cover no-repeat`);
+          setBgStyle(`url(${first.imagem}) opacity- center/cover no-repeat`);
         } else if (first.gradiente) {
           setBgStyle(first.gradiente);
         }
@@ -73,9 +73,9 @@ export function NewsPage() {
 
       if (currentCard) {
         if (currentCard.imagem) {
-          setBgStyle(`url(${currentCard.imagem}) center/cover no-repeat`);
+          setBgStyle(`url(${currentCard.imagem}) opacity-60 center/cover no-repeat`);
         } else if (currentCard.gradiente) {
-          setBgStyle(currentCard.gradiente);
+          setBgStyle(`${currentCard.gradiente} opacity-60`);
         }
       }
 
@@ -100,8 +100,6 @@ export function NewsPage() {
       className="fixed inset-0 w-screen h-screen flex justify-center items-center transition-all duration-700 ease-in-out z-0 overflow-hidden px-4 sm:px-6 lg:px-8"
       style={{ background: bgStyle || '#000000' }}
     >
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] z-0 pointer-events-none" />
-
       <div className="w-full max-w-[90vw] sm:max-w-[80vw] lg:max-w-[60vw] mx-auto relative z-10 flex justify-center items-center">
         {!!news.length && (
           <Carousel
@@ -114,7 +112,7 @@ export function NewsPage() {
               {news.map((item, index) => (
                 <CarouselItem
                   key={item.id || index}
-                  className="pl-0 flex justify-center items-center w-full"
+                  className="pl-0 flex justify-center items-center w-full "
                 >
                   {item.tipo === 'noticia' ? (
                     <AdminCard
