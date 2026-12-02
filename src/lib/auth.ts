@@ -51,7 +51,7 @@ export function useRefresh() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          ...(csrfToken && { 'X-CSRF-TOKEN': csrfToken }),
+          // ...(csrfToken && { 'X-CSRF-TOKEN': csrfToken }),
         },
         credentials: 'include',
       });
