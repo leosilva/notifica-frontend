@@ -73,9 +73,9 @@ export function NewsPage() {
 
       if (currentCard) {
         if (currentCard.imagem) {
-          setBgStyle(`url(${currentCard.imagem}) opacity-60 center/cover no-repeat`);
+          setBgStyle(`url(${currentCard.imagem}) opacity-10 center/cover no-repeat`);
         } else if (currentCard.gradiente) {
-          setBgStyle(`${currentCard.gradiente} opacity-60`);
+          setBgStyle(`${currentCard.gradiente}/10`);
         }
       }
 
