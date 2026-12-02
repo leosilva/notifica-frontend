@@ -47,7 +47,7 @@ export function NewsPage() {
       if (data.length > 0 && !api) {
         const first = data[0];
         if (first.imagem) {
-          setBgStyle(`url(${first.imagem}) center/cover no-repeat`);
+          setBgStyle(`url(${first.imagem}) opacity- center/cover no-repeat`);
         } else if (first.gradiente) {
           setBgStyle(first.gradiente);
         }
@@ -73,9 +73,9 @@ export function NewsPage() {
 
       if (currentCard) {
         if (currentCard.imagem) {
-          setBgStyle(`url(${currentCard.imagem}) center/cover no-repeat`);
+          setBgStyle(`url(${currentCard.imagem}) opacity-60 center/cover no-repeat`);
         } else if (currentCard.gradiente) {
-          setBgStyle(currentCard.gradiente);
+          setBgStyle(`${currentCard.gradiente} opacity-60`);
         }
       }
 
@@ -112,7 +112,7 @@ export function NewsPage() {
               {news.map((item, index) => (
                 <CarouselItem
                   key={item.id || index}
-                  className="pl-0 flex justify-center items-center w-full"
+                  className="pl-0 flex justify-center items-center w-full "
                 >
                   {item.tipo === 'noticia' ? (
                     <AdminCard
