@@ -27,7 +27,6 @@ export function useLogin() {
       const data = await response.json();
       console.log(data);
 
-      // Se a API retornar uma URL de redirecionamento do SUAP:
       if (data.url) {
         window.location.href = data.url;
       }
@@ -37,7 +36,7 @@ export function useLogin() {
     } finally {
       setIsLoading(false);
     }
-  }, [BASE_URL]);
+  }, []);
 
   return { Suap, aviso, isLoading };
 }
