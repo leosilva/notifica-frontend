@@ -57,7 +57,6 @@ export function useRefresh() {
       });
 
       if (!response.ok) {
-        // Tenta ler o erro enviado pelo backend (ex: Flask/Node)
         const errorData = await response.json().catch(() => ({}));
         throw new Error(
           errorData.msg ||
