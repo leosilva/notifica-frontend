@@ -34,7 +34,10 @@ export function NewsPage() {
   );
 
   const autoplay = useRef(Autoplay({ delay: 10000 }));
-  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(/\/+$/, '');
+  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
+    /\/+$/,
+    '',
+  );
 
   const fetchNews = useCallback(async () => {
     try {
@@ -73,7 +76,9 @@ export function NewsPage() {
 
       if (currentCard) {
         if (currentCard.imagem) {
-          setBgStyle(`url(${currentCard.imagem}) opacity-10 center/cover no-repeat`);
+          setBgStyle(
+            `url(${currentCard.imagem}) opacity-10 center/cover no-repeat`,
+          );
         } else if (currentCard.gradiente) {
           setBgStyle(`${currentCard.gradiente}/10`);
         }

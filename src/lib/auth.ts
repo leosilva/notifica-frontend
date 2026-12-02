@@ -29,7 +29,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 }
 
 import { useCallback, useState } from 'react';
-const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(/\/+$/, '');
+const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
+  /\/+$/,
+  '',
+);
 
 function getCookie(name) {
   const value = `; ${document.cookie}`;
@@ -58,7 +61,13 @@ export function useRefresh() {
       });
 
       if (!response.ok) {
-        throw new Error('Sessão expirada');
+        // Tenta ler o erro enviado pelo backend (ex: Flask/Node)
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(
+          errorData.msg ||
+            errorData.message ||
+            `Erro ${response.status}: Sessão expirada`,
+        );
       }
 
       const data = await response.json();

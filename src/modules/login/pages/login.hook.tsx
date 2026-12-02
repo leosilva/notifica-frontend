@@ -1,7 +1,10 @@
 import { useCallback, useState } from 'react';
 
 export function useLogin() {
-  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '').replace(/\/+$/, '');
+  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '').replace(
+    /\/+$/,
+    '',
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [aviso, setAviso] = useState({ mensagem: '', tipo: '' });
 
@@ -23,7 +26,7 @@ export function useLogin() {
 
       const data = await response.json();
       console.log(data);
-      
+
       // Se a API retornar uma URL de redirecionamento do SUAP:
       if (data.url) {
         window.location.href = data.url;
