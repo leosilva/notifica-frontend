@@ -51,7 +51,7 @@ export default function AnnouncementCard({ announcement, onUpdate }) {
         formData.append('setor', announcement.setor);
       }
 
-      const response = await apiFetch('/noticias/', {
+      const response = await apiFetch('/noticias', {
         method: 'POST',
         body: formData,
       });

@@ -7,7 +7,6 @@ import {
   CarouselItem,
 } from '@/components/ui/carousel';
 import { StudentCard, AdminCard } from '../modules/components/carousel-card';
-import { API_BASE_URL } from '../constants/environments';
 
 interface News {
   id: number;
@@ -35,10 +34,14 @@ export function NewsPage() {
   );
 
   const autoplay = useRef(Autoplay({ delay: 10000 }));
+  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
+    /\/+$/,
+    '',
+  );
 
   const fetchNews = useCallback(async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/carrossel/`);
+      const response = await fetch(`${BASE_URL}/carrossel`);
       if (!response.ok) return;
 
       const data: News[] = await response.json();
@@ -55,7 +58,7 @@ export function NewsPage() {
     } catch (error) {
       console.error(error);
     }
-  }, [api]);
+  }, [BASE_URL, api]);
 
   useEffect(() => {
     fetchNews();

@@ -1,7 +1,10 @@
 import { useCallback, useState } from 'react';
-import { API_BASE_URL } from '@/constants/environments';
 
 export function useLogin() {
+  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '').replace(
+    /\/+$/,
+    '',
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [aviso, setAviso] = useState({ mensagem: '', tipo: '' });
 
@@ -9,7 +12,7 @@ export function useLogin() {
     setIsLoading(true);
     setAviso({ mensagem: '', tipo: '' });
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/suap/login`, {
+      const response = await fetch(`${BASE_URL}/auth/suap/login`, {
         method: 'GET',
         credentials: 'include',
         headers: {

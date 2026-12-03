@@ -1,5 +1,4 @@
 import { apiFetch } from './api';
-import { API_BASE_URL } from '../constants/environments';
 
 export type Role = 'admin' | 'servidor' | 'aluno';
 
@@ -26,6 +25,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 }
 
 import { useCallback, useState } from 'react';
+const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
+  /\/+$/,
+  '',
+);
 
 function getCookie(name) {
   const value = `; ${document.cookie}`;
@@ -44,7 +47,7 @@ export function useRefresh() {
     try {
       const csrfToken = getCookie('csrf_refresh_token');
 
-      const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+      const response = await fetch(`${BASE_URL}/auth/refresh`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

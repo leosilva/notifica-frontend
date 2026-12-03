@@ -7,7 +7,6 @@ import {
 } from '../../../components';
 import { SendHorizonal } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { API_BASE_URL } from '@/constants/environments';
 
 export function AnnouncementPage() {
   const {
@@ -32,9 +31,13 @@ export function AnnouncementPage() {
   } = useAnnouncement();
 
   const [data, setData] = useState(null);
+  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
+    /\/+$/,
+    '',
+  );
 
   useEffect(() => {
-    fetch(`${API_BASE_URL}/auth/me`, {
+    fetch(`${BASE_URL}/auth/me`, {
       method: 'GET',
       credentials: 'include',
       headers: {
