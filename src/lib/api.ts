@@ -5,7 +5,7 @@ const ACCESS_CSRF_COOKIE_NAME = 'csrf_access_token';
 const REFRESH_CSRF_COOKIE_NAME = 'csrf_refresh_token';
 
 const REFRESH_PATH = 'auth/refresh';
-const LOGOUT_PATH = '/auth/logout';
+const LOGOUT_PATH = 'auth/logout';
 const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
   /\/+$/,
   '',
