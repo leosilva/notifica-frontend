@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { useListAnnouncements } from './list-announcements.hook';
+import { API_BASE_URL } from '@/constants/environments';
 import {
   Header,
   AnnouncementCard,
@@ -32,13 +33,9 @@ export function ListAnnouncementsPage() {
   } = useListAnnouncements();
 
   const [data, setData] = useState(null);
-  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
-    /\/+$/,
-    '',
-  );
 
   useEffect(() => {
-    fetch(`${BASE_URL}/auth/me`, {
+    fetch(`${API_BASE_URL}/auth/me`, {
       method: 'GET',
       credentials: 'include',
       headers: {

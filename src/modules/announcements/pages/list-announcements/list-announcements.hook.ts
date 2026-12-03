@@ -19,7 +19,7 @@ export function useListAnnouncements() {
   const [data, setData] = useState<Postagem[]>([]);
   const handleAnnouncement = useCallback(async () => {
     try {
-      const response = await apiFetch('/noticias');
+      const response = await apiFetch('/noticias/');
 
       if (!response.ok) {
         throw new Error(

@@ -1,3 +1,5 @@
+import { API_BASE_URL } from '../constants/environments';
+
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 const CSRF_HEADER_NAME = 'X-CSRF-TOKEN';
@@ -6,10 +8,6 @@ const REFRESH_CSRF_COOKIE_NAME = 'csrf_refresh_token';
 
 const REFRESH_PATH = '/auth/refresh';
 const LOGOUT_PATH = '/auth/logout';
-const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
-  /\/+$/,
-  '',
-);
 
 /**
  * Promise compartilhada para evitar disparar vários refresh em paralelo
@@ -31,7 +29,9 @@ function getCookie(name: string): string | null {
 }
 
 function resolveUrl(path: string): string {
-  return path.startsWith('http') ? path : `${BASE_URL}/${path}`;
+  return path.startsWith('http')
+    ? path
+    : `${API_BASE_URL}/${path.startsWith('/') ? path.slice(1) : path}`;
 }
 
 function buildHeaders(options: RequestInit, csrfCookieName: string): Headers {

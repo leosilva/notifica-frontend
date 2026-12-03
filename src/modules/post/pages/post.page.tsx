@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useState } from 'react';
 import { StudentMessageArea, StudentPreview } from '@/components';
 import { Header } from '@/modules/components';
+import { API_BASE_URL } from '@/constants/environments';
 
 export function PostPage() {
   const [data, setData] = useState(null);
@@ -9,13 +10,9 @@ export function PostPage() {
     'linear-gradient(135deg, rgb(0, 180, 166), rgb(0, 139, 122))',
   );
   const deferredMessage = useDeferredValue(message);
-  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
-    /\/+$/,
-    '',
-  );
 
   useEffect(() => {
-    fetch(`${BASE_URL}/auth/me`, {
+    fetch(`${API_BASE_URL}/auth/me`, {
       method: 'GET',
       credentials: 'include',
       headers: {

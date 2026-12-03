@@ -12,11 +12,7 @@ import {
 } from '../../../components/ui/card';
 import { useLogin } from './login.hook';
 import logo from '@/assets/logo.png';
-
-const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
-  /\/+$/,
-  '',
-);
+import { API_BASE_URL } from '@/constants/environments';
 
 interface UserAuthResponse {
   role?: 'aluno' | 'servidor' | string;
@@ -32,7 +28,7 @@ export function LoginPage() {
   const { aviso } = useLogin();
 
   const handleSuapLogin = () => {
-    window.location.href = `${BASE_URL}/auth/suap/login`;
+    window.location.href = `${API_BASE_URL}/auth/suap/login`;
   };
 
   useEffect(() => {
@@ -51,7 +47,7 @@ export function LoginPage() {
 
     const checkAuthStatus = async () => {
       try {
-        const response = await fetch(`${BASE_URL}/auth/me`, {
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
           method: 'GET',
           credentials: 'include',
           signal: controller.signal,
