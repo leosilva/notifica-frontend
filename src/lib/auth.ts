@@ -10,8 +10,6 @@ export interface CurrentUser {
   role: Role;
 }
 
-// teste
-
 export async function getCurrentUser(): Promise<CurrentUser | null> {
   try {
     const response = await apiFetch('/auth/me');

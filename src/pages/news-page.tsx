@@ -110,7 +110,7 @@ export function NewsPage() {
           <Carousel
             setApi={setApi}
             plugins={[autoplay.current]}
-            opts={{ loop: true, watchDrag: false }}
+            opts={{ loop: true, watchDrag: true }}
             className="w-full"
           >
             <CarouselContent className="-ml-0 flex items-center">
