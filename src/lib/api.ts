@@ -54,7 +54,7 @@ function buildHeaders(options: RequestInit, csrfCookieName: string): Headers {
   }
 
   return headers;
-}auth/refresh
+}
 
 function send(
   path: string,

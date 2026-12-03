@@ -12,7 +12,7 @@ export function useLogin() {
     setIsLoading(true);
     setAviso({ mensagem: '', tipo: '' });
     try {
-      const response = await fetch(`${BASE_URL}/auth/suap/login`, {
+      const response = await fetch(`${BASE_URL}/api/auth/suap/login`, {
         method: 'GET',
         credentials: 'include',
         headers: {
