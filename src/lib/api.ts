@@ -13,7 +13,7 @@ const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
 
 /**
  * Promise compartilhada para evitar disparar vários refresh em paralelo
- * quando várias requisições recebem 401 ao mesmo tempo.
+ * quando várias requisições recebem 401 ao mesmo tempo
  */
 let refreshPromise: Promise<boolean> | null = null;
 
