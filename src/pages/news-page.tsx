@@ -34,10 +34,6 @@ export function NewsPage() {
   );
 
   const autoplay = useRef(Autoplay({ delay: 10000 }));
-  const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
-    /\/+$/,
-    '',
-  );
 
   const fetchNews = useCallback(async () => {
     try {
@@ -50,7 +46,7 @@ export function NewsPage() {
       if (data.length > 0 && !api) {
         const first = data[0];
         if (first.imagem) {
-          setBgStyle(`url(${first.imagem}) opacity- center/cover no-repeat`);
+          setBgStyle(`url(${first.imagem}) center/cover no-repeat`);
         } else if (first.gradiente) {
           setBgStyle(first.gradiente);
         }
@@ -58,7 +54,7 @@ export function NewsPage() {
     } catch (error) {
       console.error(error);
     }
-  }, [BASE_URL, api]);
+  }, [api]);
 
   useEffect(() => {
     fetchNews();
@@ -76,11 +72,9 @@ export function NewsPage() {
 
       if (currentCard) {
         if (currentCard.imagem) {
-          setBgStyle(
-            `url(${currentCard.imagem}) opacity-10 center/cover no-repeat`,
-          );
+          setBgStyle(`url(${currentCard.imagem}) center/cover no-repeat`);
         } else if (currentCard.gradiente) {
-          setBgStyle(`${currentCard.gradiente}/10`);
+          setBgStyle(currentCard.gradiente);
         }
       }
 
@@ -101,10 +95,13 @@ export function NewsPage() {
   const hasValidUrl = currentUrl && currentUrl.trim() !== '';
 
   return (
-    <div
-      className="fixed inset-0 w-screen h-screen flex justify-center items-center transition-all duration-700 ease-in-out z-0 overflow-hidden px-4 sm:px-6 lg:px-8"
-      style={{ background: bgStyle || '#000000' }}
-    >
+    <div className="fixed inset-0 w-screen h-screen flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-950">
+      
+      <div
+        className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out opacity-25 blur-sm scale-105 pointer-events-none"
+        style={{ background: bgStyle || '#000000' }}
+      />
+
       <div className="w-full max-w-[90vw] sm:max-w-[80vw] lg:max-w-[60vw] mx-auto relative z-10 flex justify-center items-center">
         {!!news.length && (
           <Carousel
