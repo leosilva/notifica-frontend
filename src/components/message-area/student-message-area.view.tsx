@@ -173,9 +173,9 @@ const StudentMessageArea = memo(
 
     return (
       <Card className="xl:col-span-2 bg-card text-card-foreground border border-border shadow-sm transform-gpu">
-        <CardHeader className="pb-6">
-          <CardTitle className="flex items-center gap-3 text-xl place-content-between">
-            <div className="flex flex-row items-center gap-4">
+    <CardHeader className="pb-6">
+          <CardTitle className="flex items-center justify-between text-xl">
+            <div className="flex items-center gap-4">
               <div
                 className="p-2 rounded-lg"
                 style={{
@@ -187,35 +187,37 @@ const StudentMessageArea = memo(
               Criar Comunicado
             </div>
 
-<DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="relative flex items-center justify-center w-10 h-10 rounded-full border border-emerald-500/30 text-white outline-none cursor-pointer transition-all duration-300 hover:scale-110 shadow-sm"
-                  style={{ backgroundColor: '#047857' }}
-                  title="Escolha o seu template"
-                >
-                  <PaletteIcon className="w-5 h-5 text-emerald-100" />
-                </button>
-              </DropdownMenuTrigger>
+            <div className="flex items-center">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="relative flex items-center justify-center w-10 h-10 rounded-full border border-emerald-500/30 text-white outline-none cursor-pointer transition-all duration-300 hover:scale-110 shadow-sm"
+                    style={{ backgroundColor: '#047857' }}
+                    title="Escolha o seu template"
+                  >
+                    <PaletteIcon className="w-5 h-5 text-emerald-100" />
+                  </button>
+                </DropdownMenuTrigger>
 
-              <DropdownMenuPortal>
-                <DropdownMenuContent className="w-xl bg-popover text-popover-foreground border-border">
-                  <DropdownMenuGroup>
-                    <DropdownMenuLabel className="p-1.5 text-sm font-bold text-center opacity-70">
-                      Escolha o template para a sua mensagem:
-                    </DropdownMenuLabel>
-                    <DropdownMenuRadioGroup
-                      value={template}
-                      onValueChange={setTemplate}
-                      className="grid grid-cols-2 gap-1.5"
-                    >
-                      {Templates}
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuGroup>
-                </DropdownMenuContent>
-              </DropdownMenuPortal>
-            </DropdownMenu>
+                <DropdownMenuPortal>
+                  <DropdownMenuContent className="w-xl bg-popover text-popover-foreground border-border">
+                    <DropdownMenuGroup>
+                      <DropdownMenuLabel className="p-1.5 text-sm font-bold text-center opacity-70">
+                        Escolha o template para a sua mensagem:
+                      </DropdownMenuLabel>
+                      <DropdownMenuRadioGroup
+                        value={template}
+                        onValueChange={setTemplate}
+                        className="grid grid-cols-2 gap-1.5"
+                      >
+                        {Templates}
+                      </DropdownMenuRadioGroup>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenuPortal>
+              </DropdownMenu>
+            </div>
           </CardTitle>
           <CardDescription className="text-base text-muted-foreground">
             Compartilhe sua mensagem com a comunidade acadêmica
