@@ -262,7 +262,8 @@ const StudentMessageArea = memo(
             </div>
           </div>
           <Button
-            className="w-full h-12 font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.01] border-0 outline-none bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full h-12 font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.01] border-0 outline-none text-white disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+            style={{ backgroundColor: '#10b981', color: '#ffffff' }}
             type="button"
             disabled={isSubmitting}
             onClick={handleSendMessage}
