@@ -1,6 +1,9 @@
 {
-	"rewrites": [
-		{ "source": "/api/:path*", "destination": "https://notifica-backend-liart.vercel.app/:path*" },
-		{ "source": "/(.*)", "destination": "/index.html" }
-	]
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://notifica-backend-liart.vercel.app/:path*"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

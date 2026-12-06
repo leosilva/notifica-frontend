@@ -96,7 +96,6 @@ export function NewsPage() {
 
   return (
     <div className="fixed inset-0 w-screen h-screen flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-400">
-      
       <div
         className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out opacity-60 blur-sm scale-105 pointer-events-none"
         style={{ background: bgStyle || '#000000' }}

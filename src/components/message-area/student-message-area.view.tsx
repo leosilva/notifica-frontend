@@ -187,22 +187,14 @@ const StudentMessageArea = memo(
               Criar Comunicado
             </div>
 
- <DropdownMenu>
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="outline-none border-none ring-2 ring-emerald-500/50 bg-emerald-500 dark:bg-black/40 dark:ring-emerald-600 rounded-full hover:transition-all hover:scale-110 duration-300 hover:ring-4 p-2 cursor-pointer flex items-center justify-center"
+                  className="relative flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600/40 hover:bg-emerald-600/60 border border-emerald-500/30 text-white outline-none cursor-pointer transition-all duration-300 hover:scale-110 shadow-sm"
+                  title="Escolha o seu template"
                 >
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <PaletteIcon className="w-5 h-5 text-emerald-50" />
-                    </TooltipTrigger>
-                    <TooltipContent side="top">
-                      <p className="text-[0.6rem] w-15 font-medium">
-                        escolha o seu template
-                      </p>
-                    </TooltipContent>
-                  </Tooltip>
+                  <PaletteIcon className="w-5 h-5 text-emerald-100" />
                 </button>
               </DropdownMenuTrigger>
 
