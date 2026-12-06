@@ -41,7 +41,7 @@ export function NewsPage() {
 
   const fetchNews = useCallback(async () => {
     try {
-      const response = await fetch(`$/api/carrossel`);
+      const response = await fetch(`/api/carrossel`);
       if (!response.ok) return;
 
       const data: News[] = await response.json();
