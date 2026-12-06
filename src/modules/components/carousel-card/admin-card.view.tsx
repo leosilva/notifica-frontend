@@ -15,7 +15,7 @@ export default function Carouselcard({
   fonte,
 }: AdmincardProps) {
   return (
-    <div className="w-full h-auto rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-10 lg:p-16 bg-black/30 backdrop-blur-md border border-white/20">
+    <div className="w-full h-auto rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-10 lg:p-16 bg-black/20 backdrop-blur-md border border-white/20">
       <div className="flex items-center justify-center mb-4 sm:mb-6 lg:mb-8">
         <MapPin className="h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8 text-amber-50 mx-1.5 sm:mx-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]" />
         <span className="font-semibold text-amber-50 text-lg sm:text-2xl lg:text-3xl uppercase tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
