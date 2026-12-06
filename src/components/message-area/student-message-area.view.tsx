@@ -1,6 +1,7 @@
 import { MessageSquare, PaletteIcon, Send, User } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { apiFetch } from '@/lib/api';
 import { Button } from '../ui/button';
 import {
   Card,
@@ -21,7 +22,6 @@ import {
 import { Label } from '../ui/label';
 import { Textarea } from '../ui/textarea';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
-import { apiFetch } from '@/lib/api';
 
 const TEMPLATES = [
   {
@@ -172,7 +172,7 @@ const StudentMessageArea = memo(
     }, [template, setTemplate]);
 
     return (
-      <Card className="xl:col-span-2 bg-card/80 border-0 dark:bg-emerald-950 transform-gpu">
+      <Card className="xl:col-span-2 bg-card text-card-foreground border border-border shadow-sm transform-gpu">
         <CardHeader className="pb-6">
           <CardTitle className="flex items-center gap-3 text-xl place-content-between">
             <div className="flex flex-row items-center gap-4">
@@ -189,10 +189,10 @@ const StudentMessageArea = memo(
 
             <DropdownMenu>
               <DropdownMenuTrigger className="outline-none border-none ring-0">
-                <div className="dark:bg-black/20 ring-2 ring-emerald-300 bg-emerald-500 dark:ring-teal-600 rounded-4xl hover:transition-all hover:scale-110 duration-300 hover:ring-4 p-0.5 dark:hover:bg-emerald-800 cursor-pointer">
+                <div className="ring-2 ring-emerald-500/50 bg-emerald-500 dark:ring-emerald-400 rounded-full hover:transition-all hover:scale-110 duration-300 hover:ring-4 p-1 cursor-pointer">
                   <Tooltip>
                     <TooltipTrigger render={<div />}>
-                      <PaletteIcon className="w-8 h-8 text-emerald-50" />
+                      <PaletteIcon className="w-6 h-6 text-emerald-50" />
                     </TooltipTrigger>
                     <TooltipContent side="top">
                       <p className="text-[0.6rem] w-15 font-medium">
@@ -204,9 +204,9 @@ const StudentMessageArea = memo(
               </DropdownMenuTrigger>
 
               <DropdownMenuPortal>
-                <DropdownMenuContent className="w-xl bg-popover/95 border-border">
+                <DropdownMenuContent className="w-xl bg-popover text-popover-foreground border-border">
                   <DropdownMenuGroup>
-                    <DropdownMenuLabel className="p-1.5 text-sm font-bold dark:text-amber-50 text-center text-black/50">
+                    <DropdownMenuLabel className="p-1.5 text-sm font-bold text-center opacity-70">
                       Escolha o template para a sua mensagem:
                     </DropdownMenuLabel>
                     <DropdownMenuRadioGroup
@@ -221,7 +221,7 @@ const StudentMessageArea = memo(
               </DropdownMenuPortal>
             </DropdownMenu>
           </CardTitle>
-          <CardDescription className="text-base">
+          <CardDescription className="text-base text-muted-foreground">
             Compartilhe sua mensagem com a comunidade acadêmica
           </CardDescription>
         </CardHeader>
@@ -238,7 +238,7 @@ const StudentMessageArea = memo(
               id="message"
               value={message}
               placeholder="Digite sua mensagem aqui... Seja criativo e inspire outros estudantes!"
-              className="min-h-35 resize-none border-2 border-border focus:border-primary transition-colors duration-300 rounded-xl text-base dark:bg-black/40"
+              className="min-h-35 resize-none border-2 border-border bg-background text-foreground focus:border-primary transition-colors duration-300 rounded-xl text-base"
               maxLength={80}
               onChange={handleMessageChange}
             />
@@ -249,7 +249,7 @@ const StudentMessageArea = memo(
               <span
                 className={`font-bold ${
                   message.length < 50
-                    ? 'text-emerald-200'
+                    ? 'text-emerald-500'
                     : message.length > 70
                       ? 'text-orange-500'
                       : message.length > 60
@@ -262,12 +262,12 @@ const StudentMessageArea = memo(
             </div>
           </div>
           <Button
-            className="w-full h-12 font-semibold rounded-xl transition-all duration-300 transform hover:ring-1 hover:dark:ring-emerald-400/90 hover:ring-emerald-700/90 border-0 outline-none dark:bg-emerald-800 bg-emerald-400 hover:bg-emerald-700 dark:hover:bg-emerald-500 text-amber-50 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full h-12 font-semibold rounded-xl transition-all duration-300 transform hover:scale-[1.01] border-0 outline-none bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
             type="button"
             disabled={isSubmitting}
             onClick={handleSendMessage}
           >
-            <Send className="mr-2 h-5 w-5 inline text-amber-50" />
+            <Send className="mr-2 h-5 w-5 inline text-white" />
             {isSubmitting ? 'Publicando...' : 'Publicar Comunicado'}
           </Button>
         </CardContent>
