@@ -187,11 +187,12 @@ const StudentMessageArea = memo(
               Criar Comunicado
             </div>
 
-            <DropdownMenu>
+<DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="relative flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600/40 hover:bg-emerald-600/60 border border-emerald-500/30 text-white outline-none cursor-pointer transition-all duration-300 hover:scale-110 shadow-sm"
+                  className="relative flex items-center justify-center w-10 h-10 rounded-full border border-emerald-500/30 text-white outline-none cursor-pointer transition-all duration-300 hover:scale-110 shadow-sm"
+                  style={{ backgroundColor: '#047857' }}
                   title="Escolha o seu template"
                 >
                   <PaletteIcon className="w-5 h-5 text-emerald-100" />
