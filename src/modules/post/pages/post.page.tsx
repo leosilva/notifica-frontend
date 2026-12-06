@@ -15,7 +15,7 @@ export function PostPage() {
   );
 
   useEffect(() => {
-    fetch(`${BASE_URL}/auth/me`, {
+    fetch(`/api/auth/me`, {
       method: 'GET',
       credentials: 'include',
       headers: {
