@@ -187,12 +187,15 @@ const StudentMessageArea = memo(
               Criar Comunicado
             </div>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger className="outline-none border-none ring-0">
-                <div className="ring-2 ring-emerald-500/50 bg-emerald-500 dark:ring-emerald-400 rounded-full hover:transition-all hover:scale-110 duration-300 hover:ring-4 p-1 cursor-pointer">
+ <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  className="outline-none border-none ring-2 ring-emerald-500/50 bg-emerald-500 dark:bg-black/40 dark:ring-emerald-600 rounded-full hover:transition-all hover:scale-110 duration-300 hover:ring-4 p-2 cursor-pointer flex items-center justify-center"
+                >
                   <Tooltip>
-                    <TooltipTrigger render={<div />}>
-                      <PaletteIcon className="w-6 h-6 text-emerald-50" />
+                    <TooltipTrigger asChild>
+                      <PaletteIcon className="w-5 h-5 text-emerald-50" />
                     </TooltipTrigger>
                     <TooltipContent side="top">
                       <p className="text-[0.6rem] w-15 font-medium">
@@ -200,7 +203,7 @@ const StudentMessageArea = memo(
                       </p>
                     </TooltipContent>
                   </Tooltip>
-                </div>
+                </button>
               </DropdownMenuTrigger>
 
               <DropdownMenuPortal>
