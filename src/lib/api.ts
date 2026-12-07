@@ -6,15 +6,18 @@ const REFRESH_CSRF_COOKIE_NAME = 'csrf_refresh_token';
 
 const REFRESH_PATH = '/auth/refresh';
 const LOGOUT_PATH = '/auth/logout';
+
+const PUBLIC_PATHS = new Set(['/carrossel', '/api/carrossel']);
+
 const BASE_URL = (import.meta.env.VITE_FRONTEND_BASE_URL || '/api').replace(
   /\/+$/,
   '',
 );
 
-/**
- * Promise compartilhada para evitar disparar vários refresh em paralelo
- * quando várias requisições recebem 401 ao mesmo tempo
- */
+interface ApiFetchOptions extends RequestInit {
+  skipRefresh?: boolean;
+}
+
 let refreshPromise: Promise<boolean> | null = null;
 
 function getCookie(name: string): string | null {
@@ -31,7 +34,7 @@ function getCookie(name: string): string | null {
 }
 
 function resolveUrl(path: string): string {
-  return path.startsWith('http') ? path : `${BASE_URL}/${path}`;
+  return path.startsWith('http') ? path : `${BASE_URL}/${path.replace(/^\/+/, '')}`;
 }
 
 function buildHeaders(options: RequestInit, csrfCookieName: string): Headers {
@@ -45,7 +48,6 @@ function buildHeaders(options: RequestInit, csrfCookieName: string): Headers {
     }
   }
 
-  // Não definir Content-Type em FormData: o browser precisa gerar o boundary.
   const isFormData =
     typeof FormData !== 'undefined' && options.body instanceof FormData;
 
@@ -81,25 +83,19 @@ async function refreshAccessToken(): Promise<boolean> {
   }
 }
 
-/**
- * Wrapper de `fetch` para a API do Notifica.
- *
- * A autenticação é feita por cookies httpOnly definidos pelo backend, então
- * toda requisição precisa enviar credenciais. Para métodos que alteram estado,
- * o `flask-jwt-extended` exige o token CSRF (double submit) no header
- * `X-CSRF-TOKEN`, lido do cookie `csrf_access_token`.
- *
- * Se a resposta for 401 (access token expirado), tenta renovar a sessão via
- * `POST /auth/refresh` (cookie de refresh) e repete a requisição original uma
- * única vez.
- */
 export async function apiFetch(
   path: string,
-  options: RequestInit = {},
+  options: ApiFetchOptions = {},
 ): Promise<Response> {
-  const response = await send(path, options, ACCESS_CSRF_COOKIE_NAME);
+  const { skipRefresh = false, ...fetchOptions } = options;
+  const response = await send(path, fetchOptions, ACCESS_CSRF_COOKIE_NAME);
 
-  const canRefresh = path !== REFRESH_PATH && path !== LOGOUT_PATH;
+  const isPublicPath = PUBLIC_PATHS.has(path);
+  const canRefresh =
+    !skipRefresh &&
+    !isPublicPath &&
+    path !== REFRESH_PATH &&
+    path !== LOGOUT_PATH;
 
   if (response.status !== 401 || !canRefresh) {
     return response;
@@ -114,7 +110,6 @@ export async function apiFetch(
   if (!refreshed) {
     return response;
   }
-  console.log(response);
 
-  return send(path, options, ACCESS_CSRF_COOKIE_NAME);
+  return send(path, fetchOptions, ACCESS_CSRF_COOKIE_NAME);
 }
