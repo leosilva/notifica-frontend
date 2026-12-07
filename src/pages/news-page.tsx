@@ -35,7 +35,7 @@ export function NewsPage() {
 
   const autoplay = useRef(
     Autoplay({
-      delay: 10000,
+      delay: 15000,
       stopOnInteraction: false,
     }),
   );
