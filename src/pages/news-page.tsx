@@ -1,5 +1,4 @@
-import Autoplay from 'embla-carousel-autoplay';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   Carousel,
   type CarouselApi,
@@ -33,13 +32,6 @@ export function NewsPage() {
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
-  const autoplay = useRef(
-    Autoplay({
-      delay: 15000,
-      stopOnInteraction: false,
-    }),
-  );
-
   const fetchNews = useCallback(async () => {
     try {
       const response = await fetch(`/api/carrossel`);
@@ -53,30 +45,29 @@ export function NewsPage() {
         }
         return data;
       });
-
-      if (data.length > 0 && !api) {
-        const first = data[0];
-        if (first.imagem) {
-          setBgStyle(`url(${first.imagem}) center/cover no-repeat`);
-        } else if (first.gradiente) {
-          setBgStyle(first.gradiente);
-        }
-      }
     } catch (error) {
       console.error(error);
     }
-  }, [api]);
+  }, []);
 
   useEffect(() => {
     fetchNews();
-    const interval = setInterval(fetchNews, 30000);
+    const interval = setInterval(fetchNews, 60000);
     return () => clearInterval(interval);
   }, [fetchNews]);
 
   useEffect(() => {
-    if (!api || news.length === 0) return;
+    if (!api || news.length <= 1) return;
 
-    autoplay.current.reset();
+    const slideTimer = setInterval(() => {
+      api.scrollNext();
+    }, 15000); 
+
+    return () => clearInterval(slideTimer);
+  }, [api, news.length]);
+
+  useEffect(() => {
+    if (!api || news.length === 0) return;
 
     const handleSelect = () => {
       const index = api.selectedScrollSnap();
@@ -90,10 +81,6 @@ export function NewsPage() {
           setBgStyle(currentCard.gradiente);
         }
       }
-
-      if (index === news.length - 1) {
-        fetchNews();
-      }
     };
 
     handleSelect();
@@ -102,7 +89,7 @@ export function NewsPage() {
     return () => {
       api.off('select', handleSelect);
     };
-  }, [api, news, fetchNews]);
+  }, [api, news]);
 
   const currentUrl = news[currentIndex]?.url;
   const hasValidUrl = currentUrl && currentUrl.trim() !== '';
@@ -118,7 +105,6 @@ export function NewsPage() {
         {!!news.length && (
           <Carousel
             setApi={setApi}
-            plugins={[autoplay.current]}
             opts={{ loop: true, watchDrag: true }}
             className="w-full"
           >
@@ -126,7 +112,7 @@ export function NewsPage() {
               {news.map((item, index) => (
                 <CarouselItem
                   key={item.id || index}
-                  className="pl-0 flex justify-center items-center w-full "
+                  className="pl-0 flex justify-center items-center w-full"
                 >
                   {item.tipo === 'noticia' ? (
                     <AdminCard
