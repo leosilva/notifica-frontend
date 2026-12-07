@@ -29,14 +29,27 @@ import {
 } from '../../../components/ui/dialog';
 
 export default function AnnouncementCard({ announcement, onUpdate }) {
-  const criacao = announcement.criado_em;
   const [user, setUser] = useState(Object);
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
+
   const textlimit = (texto, limite) => {
     if (!texto) return '';
     return texto.length > limite ? `${texto.slice(0, limite)}...` : texto;
   };
 
-  const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const formatarData = (dataString) => {
+    if (!dataString) return 'Recente';
+    const data = new Date(dataString);
+    return Number.isNaN(data.getTime())
+      ? dataString
+      : data.toLocaleDateString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        });
+  };
+
+  const dataFormatada = formatarData(announcement.criado_em);
 
   const handlePublish = async (e) => {
     e.preventDefault();
@@ -102,6 +115,7 @@ export default function AnnouncementCard({ announcement, onUpdate }) {
   py-[10px] rounded-[6px] 
   transition-all duration-300 active:scale-100
   `;
+
   useEffect(() => {
     setUser(JSON.parse(localStorage.getItem('user')));
   }, []);
@@ -149,10 +163,10 @@ export default function AnnouncementCard({ announcement, onUpdate }) {
                   Administração: {user?.nome || ''}
                 </span>
                 <span className="text-gray-400 text-[9px] font-medium italic">
-                  {announcement.criado_em || 'Recente'}
+                  {dataFormatada}
                 </span>
               </div>
-            </div>{' '}
+            </div>
           </div>
         </div>
 
@@ -230,9 +244,7 @@ export default function AnnouncementCard({ announcement, onUpdate }) {
 
                       <div className="text-sm text-gray-400 border-t pt-3 text-center">
                         <div>Administração: {user?.nome || 'Admin'}</div>
-                        <div className="text-xs mt-1">
-                          {announcement.criado_em || 'Recente'}
-                        </div>
+                        <div className="text-xs mt-1">{dataFormatada}</div>
                       </div>
                     </div>
                   )}
@@ -272,6 +284,7 @@ export default function AnnouncementCard({ announcement, onUpdate }) {
             </AlertDialogContent>
           </AlertDialog>
         </CardFooter>
+
         <p
           className={`text-right text-[11px] italic ${
             announcement.visibilidade !== 'publicada'
@@ -280,13 +293,15 @@ export default function AnnouncementCard({ announcement, onUpdate }) {
           }`}
         >
           {announcement.visibilidade === 'publicada' ? (
-            <span className="text-emerald-600 non-italic not-italic">
-              Publicado em:{' '}
-            </span>
+            <>
+              <span className="text-emerald-600 not-italic">
+                Publicado em:{' '}
+              </span>
+              {dataFormatada}
+            </>
           ) : (
-            `Criado em: ${criacao.toLocaleDateString('pt-BR')}`
+            `Criado em: ${dataFormatada}`
           )}
-          {announcement.visibilidade === 'publicada' && announcement.criado_em}
         </p>
       </CardContent>
     </Card>
