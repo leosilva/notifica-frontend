@@ -6,7 +6,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from '@/components/ui/carousel';
-import { StudentCard, AdminCard } from '../modules/components/carousel-card';
+import { AdminCard, StudentCard } from '../modules/components/carousel-card';
 
 interface News {
   id: number;
@@ -33,7 +33,12 @@ export function NewsPage() {
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
-  const autoplay = useRef(Autoplay({ delay: 10000 }));
+  const autoplay = useRef(
+    Autoplay({
+      delay: 10000,
+      stopOnInteraction: false,
+    }),
+  );
 
   const fetchNews = useCallback(async () => {
     try {
@@ -41,7 +46,13 @@ export function NewsPage() {
       if (!response.ok) return;
 
       const data: News[] = await response.json();
-      setNews(data);
+
+      setNews((prevNews) => {
+        if (JSON.stringify(prevNews) === JSON.stringify(data)) {
+          return prevNews;
+        }
+        return data;
+      });
 
       if (data.length > 0 && !api) {
         const first = data[0];
@@ -64,6 +75,8 @@ export function NewsPage() {
 
   useEffect(() => {
     if (!api || news.length === 0) return;
+
+    autoplay.current.reset();
 
     const handleSelect = () => {
       const index = api.selectedScrollSnap();
