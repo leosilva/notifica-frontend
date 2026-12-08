@@ -22,6 +22,8 @@ interface News {
   tipo?: string;
   atualizado_em: Date;
   url?: string;
+  opacidade?: number;
+  card?: boolean;
 }
 
 export function NewsPage() {
@@ -62,7 +64,7 @@ export function NewsPage() {
 
     const slideTimer = setInterval(() => {
       api.scrollNext();
-    }, 15000); 
+    }, 15000);
 
     return () => clearInterval(slideTimer);
   }, [api, news.length]);
@@ -80,6 +82,8 @@ export function NewsPage() {
           setBgStyle(`url(${currentCard.imagem}) center/cover no-repeat`);
         } else if (currentCard.gradiente) {
           setBgStyle(currentCard.gradiente);
+        } else {
+          setBgStyle('linear-gradient(to bottom right, #3b82f6, #1d4ed8)');
         }
       }
     };
@@ -92,14 +96,23 @@ export function NewsPage() {
     };
   }, [api, news]);
 
-  const currentUrl = news[currentIndex]?.url;
-  const hasValidUrl = currentUrl && currentUrl.trim() !== '';
+  const currentItem = news[currentIndex];
+  const isCardEnabled = currentItem?.card ?? true;
+  const currentOpacity =
+    typeof currentItem?.opacidade === 'number'
+      ? currentItem.opacidade / 100
+      : 0.6;
+  const currentUrl = currentItem?.url;
+  const hasValidUrl = isCardEnabled && currentUrl && currentUrl.trim() !== '';
 
   return (
     <div className="fixed inset-0 w-screen h-screen flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-400">
       <div
-        className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out opacity-60 blur-sm scale-105 pointer-events-none"
-        style={{ background: bgStyle || '#000000' }}
+        className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out blur-sm scale-105 pointer-events-none"
+        style={{
+          background: bgStyle || '#000000',
+          opacity: currentOpacity,
+        }}
       />
 
       <div className="w-full max-w-[90vw] sm:max-w-[80vw] lg:max-w-[60vw] sm:max-h-[80vh] mx-auto relative z-10 flex justify-center items-center">
@@ -110,28 +123,33 @@ export function NewsPage() {
             className="w-full"
           >
             <CarouselContent className="-ml-0 flex items-center">
-              {news.map((item, index) => (
-                <CarouselItem
-                  key={item.id || index}
-                  className="pl-0 flex justify-center items-center w-full"
-                >
-                  {item.tipo === 'noticia' ? (
-                    <AdminCard
-                      title={item.titulo}
-                      resume={item.corpo}
-                      avatar={item.imagem ?? ''}
-                      author={item.autor?.nome ?? ''}
-                      fonte={item.fonte ?? ''}
-                    />
-                  ) : (
-                    <StudentCard
-                      author={item.autor?.nome}
-                      avatar=""
-                      resume={item.corpo}
-                    />
-                  )}
-                </CarouselItem>
-              ))}
+              {news.map((item, index) => {
+                const itemCardEnabled = item.card ?? true;
+
+                return (
+                  <CarouselItem
+                    key={item.id || index}
+                    className="pl-0 flex justify-center items-center w-full"
+                  >
+                    {itemCardEnabled &&
+                      (item.tipo === 'noticia' ? (
+                        <AdminCard
+                          title={item.titulo}
+                          resume={item.corpo}
+                          avatar={item.imagem ?? ''}
+                          author={item.autor?.nome ?? ''}
+                          fonte={item.fonte ?? ''}
+                        />
+                      ) : (
+                        <StudentCard
+                          author={item.autor?.nome}
+                          avatar=""
+                          resume={item.corpo}
+                        />
+                      ))}
+                  </CarouselItem>
+                );
+              })}
             </CarouselContent>
           </Carousel>
         )}
