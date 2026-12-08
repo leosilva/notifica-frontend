@@ -181,7 +181,7 @@ const AdminMessageArea = memo((props: Types) => {
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                 card
                   ? 'bg-emerald-600/15 border-emerald-600/40 text-emerald-800 dark:text-emerald-200'
-                  : 'bg-zinc-200/70 dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400'
+                  : 'bg-rose-500/70 dark:bg-rose-500 border-red-800 dark:border-red-800 text-rose-800 dark:text-rose-800'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
