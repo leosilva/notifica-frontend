@@ -8,6 +8,11 @@ export interface TypesHook {
   setTitle: (value: string) => void;
   id: number | null;
   uploadedImage: File | null;
+  template?: string;
+  opacity?: number;
+  url?: string;
+  card?: boolean;
+  expiration?: string;
 }
 
 export function useAnnouncementMessage({
@@ -16,6 +21,11 @@ export function useAnnouncementMessage({
   setUploadedImage,
   uploadedImage,
   id,
+  template = '',
+  opacity = 100,
+  url = '',
+  card = true,
+  expiration = '',
 }: TypesHook) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -85,6 +95,11 @@ export function useAnnouncementMessage({
     const apiFormData = new FormData();
     const formTitle = form.get('titulo') as string;
     const formCorpo = form.get('corpo') as string;
+    const formUrl = (form.get('url') as string) ?? url;
+    const formGradiente = (form.get('gradiente') as string) ?? template;
+    const formOpacidade = form.get('opacidade') ?? String(opacity);
+    const formCard = form.get('card') ?? String(card);
+    const formVencimento = (form.get('vencimento') as string) ?? expiration;
 
     if (formCorpo === '') {
       toast.error('digite algo antes de publicar');
@@ -99,10 +114,24 @@ export function useAnnouncementMessage({
         formTitle === '' ? 'Comunicado Administrativo' : formTitle,
       );
       apiFormData.append('corpo', formCorpo);
+      apiFormData.append('url', formUrl);
+      apiFormData.append('gradiente', uploadedImage ? '' : formGradiente);
+      apiFormData.append(
+        'opacidade',
+        String(uploadedImage ? Number(formOpacidade) : 0),
+      );
+      apiFormData.append('card', String(formCard === 'true' || formCard === true));
       apiFormData.append(
         'visibilidade',
         action === 'publish' ? 'publicada' : 'rascunho',
       );
+
+      if (formVencimento) {
+        apiFormData.append(
+          'vencimento',
+          new Date(formVencimento).toISOString(),
+        );
+      }
 
       if (uploadedImage) {
         apiFormData.append('imagem', uploadedImage);

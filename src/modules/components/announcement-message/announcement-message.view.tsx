@@ -1,10 +1,9 @@
-import { Megaphone, Save, Send, Sliders } from 'lucide-react';
+import { LayoutGrid, Megaphone, Save, Send, Sliders } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -80,6 +79,10 @@ export interface Types {
   setOpacity: (value: number) => void;
   url?: string;
   setUrl: (value: string) => void;
+  card: boolean;
+  setCard: (value: boolean) => void;
+  expiration?: string;
+  setExpiration?: (value: string) => void;
 }
 
 const AdminMessageArea = memo((props: Types) => {
@@ -97,6 +100,10 @@ const AdminMessageArea = memo((props: Types) => {
     setOpacity,
     url,
     setUrl,
+    card,
+    setCard,
+    expiration,
+    setExpiration,
   } = props;
 
   const {
@@ -111,6 +118,11 @@ const AdminMessageArea = memo((props: Types) => {
     uploadedImage,
     setUploadedImage,
     id,
+    template,
+    opacity,
+    url,
+    card,
+    expiration,
   });
 
   const Templates = useMemo(() => {
@@ -144,18 +156,38 @@ const AdminMessageArea = memo((props: Types) => {
   return (
     <Card className="lg:w-full bg-[#f4faf7] dark:bg-emerald-950 border border-emerald-900/10 shadow-sm rounded-xl">
       <form onSubmit={handleSubmit} encType="multipart/form-data">
+        <input type="hidden" name="card" value={String(card)} />
+        <input type="hidden" name="gradiente" value={template} />
+
         <CardHeader className="px-4 pb-2">
-          <CardTitle className="flex items-center gap-2.5 text-lg">
-            <div
-              className="p-1.5 rounded-lg"
-              style={{
-                background: 'linear-gradient(135deg, #00b4a6, #008b7a)',
-              }}
+          <div className="flex items-center justify-between gap-2">
+            <CardTitle className="flex items-center gap-2.5 text-lg">
+              <div
+                className="p-1.5 rounded-lg"
+                style={{
+                  background: 'linear-gradient(135deg, #00b4a6, #008b7a)',
+                }}
+              >
+                <Megaphone className="h-4 w-4 text-white" />
+              </div>
+              Comunicado
+            </CardTitle>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={card}
+              onClick={() => setCard(!card)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
+                card
+                  ? 'bg-emerald-600/15 border-emerald-600/40 text-emerald-800 dark:text-emerald-200'
+                  : 'bg-zinc-200/70 dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400'
+              }`}
             >
-              <Megaphone className="h-4 w-4 text-white" />
-            </div>
-            Comunicado
-          </CardTitle>
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span>Card: {card ? 'Ativado' : 'Desativado'}</span>
+            </button>
+          </div>
         </CardHeader>
 
         <CardContent className="p-4 pt-2 space-y-3">
@@ -267,6 +299,25 @@ const AdminMessageArea = memo((props: Types) => {
               />
             </div>
           </div>
+
+          {setExpiration && (
+            <div className="space-y-1">
+              <Label
+                htmlFor="vencimento"
+                className="text-xs font-medium text-zinc-800 dark:text-zinc-200"
+              >
+                Vencimento (opcional)
+              </Label>
+              <Input
+                name="vencimento"
+                id="vencimento"
+                type="datetime-local"
+                value={expiration ?? ''}
+                onChange={(e) => setExpiration(e.target.value)}
+                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
+              />
+            </div>
+          )}
 
           <div className="space-y-1">
             <Label
