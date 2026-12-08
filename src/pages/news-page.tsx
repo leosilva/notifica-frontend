@@ -45,6 +45,7 @@ export function NewsPage() {
         }
         return data;
       });
+      console.log(data);
     } catch (error) {
       console.error(error);
     }
