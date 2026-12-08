@@ -31,7 +31,7 @@ const Preview = memo(
     card,
   }: Types) => {
     const Dates = useMemo(() => new Date().toLocaleDateString('pt-BR'), []);
-    const [user, setUser] = useState(Object);
+    const [user, setUser] = useState<{ nome?: string } | null>(null);
 
     const imageUrl = useMemo(() => {
       if (!uploadedImage) return null;
@@ -39,8 +39,22 @@ const Preview = memo(
     }, [uploadedImage]);
 
     useEffect(() => {
-      setUser(JSON.parse(localStorage.getItem('user')));
+      return () => {
+        if (imageUrl) {
+          URL.revokeObjectURL(imageUrl);
+        }
+      };
+    }, [imageUrl]);
+
+    useEffect(() => {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      }
     }, []);
+
+    const displayTitle = title === '' ? 'Comunicado Administrativo' : title;
+    const displayMessage = message || 'Sua mensagem aparecerá aqui...';
 
     return (
       <Card className="transform-gpu bg-teal-50 dark:bg-emerald-950">
@@ -77,11 +91,11 @@ const Preview = memo(
                 </div>
 
                 <h3 className="font-bold text-lg mb-3 text-gray-100 text-center">
-                  {title === '' ? 'Comunicado Administrativo' : title}
+                  {displayTitle}
                 </h3>
 
                 <p className="text-gray-300 mb-4 break-words text-center">
-                  {message || 'Sua mensagem aparecerá aqui...'}
+                  {displayMessage}
                 </p>
 
                 <div className="text-sm text-gray-400 border-t pt-3 text-center">
@@ -91,15 +105,22 @@ const Preview = memo(
               </div>
             ) : (
               <div className="relative z-10 w-full max-w-2xl px-6 text-center">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <MapPin className="h-5 w-5 text-amber-50 drop-shadow" />
+                  <span className="font-semibold text-amber-50 drop-shadow">
+                    {'Comunicado'}
+                  </span>
+                </div>
+
                 <h3 className="font-bold text-xl mb-3 text-white drop-shadow">
-                  {title === '' ? 'Comunicado Administrativo' : title}
+                  {displayTitle}
                 </h3>
 
                 <p className="text-white/95 text-base mb-4 break-words drop-shadow">
-                  {message || 'Sua mensagem aparecerá aqui...'}
+                  {displayMessage}
                 </p>
 
-                <div className="text-sm text-white/80 drop-shadow">
+                <div className="text-sm text-white/85 drop-shadow">
                   <span>Administração: {user?.nome}</span>
                   <span className="mx-2">•</span>
                   <span>{Dates}</span>
