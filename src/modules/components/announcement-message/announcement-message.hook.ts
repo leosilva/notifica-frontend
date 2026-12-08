@@ -120,7 +120,8 @@ export function useAnnouncementMessage({
         'opacidade',
         String(uploadedImage ? Number(formOpacidade) : 0),
       );
-      apiFormData.append('card', String(formCard === 'true' || formCard === true));
+      apiFormData.append('card', String(formCard === 'true'));
+
       apiFormData.append(
         'visibilidade',
         action === 'publish' ? 'publicada' : 'rascunho',

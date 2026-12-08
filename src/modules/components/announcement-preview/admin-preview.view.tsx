@@ -16,6 +16,7 @@ interface Types {
   opacity: number;
   title: string;
   url: string;
+  card: boolean;
 }
 
 const Preview = memo(
@@ -27,6 +28,7 @@ const Preview = memo(
     title,
     opacity,
     url,
+    card,
   }: Types) => {
     const Dates = useMemo(() => new Date().toLocaleDateString('pt-BR'), []);
     const [user, setUser] = useState(Object);
@@ -35,12 +37,13 @@ const Preview = memo(
       if (!uploadedImage) return null;
       return URL.createObjectURL(uploadedImage);
     }, [uploadedImage]);
+
     useEffect(() => {
       setUser(JSON.parse(localStorage.getItem('user')));
     }, []);
 
     return (
-      <Card className=" transform-gpu bg-teal-50 dark:bg-emerald-950">
+      <Card className="transform-gpu bg-teal-50 dark:bg-emerald-950">
         <CardHeader>
           <CardTitle>Pré-visualização</CardTitle>
           <CardDescription>
@@ -64,27 +67,45 @@ const Preview = memo(
               style={{ opacity: opacity / 100 }}
             />
 
-            <div className="relative z-10 w-full max-w-lg rounded-xl shadow-xl p-6 bg-gray-900/20 backdrop-blur-sm">
-              <div className="flex items-center justify-center gap-2 mb-3">
-                <MapPin className="h-5 w-5 text-amber-50" />
-                <span className="font-semibold text-amber-50">
-                  {'Comunicado'}
-                </span>
+            {card ? (
+              <div className="relative z-10 w-full max-w-lg rounded-xl shadow-xl p-6 bg-gray-900/20 backdrop-blur-sm">
+                <div className="flex items-center justify-center gap-2 mb-3">
+                  <MapPin className="h-5 w-5 text-amber-50" />
+                  <span className="font-semibold text-amber-50">
+                    {'Comunicado'}
+                  </span>
+                </div>
+
+                <h3 className="font-bold text-lg mb-3 text-gray-100 text-center">
+                  {title === '' ? 'Comunicado Administrativo' : title}
+                </h3>
+
+                <p className="text-gray-300 mb-4 break-words text-center">
+                  {message || 'Sua mensagem aparecerá aqui...'}
+                </p>
+
+                <div className="text-sm text-gray-400 border-t pt-3 text-center">
+                  <div>Administração: {user?.nome}</div>
+                  <div className="text-xs mt-1">{Dates}</div>
+                </div>
               </div>
+            ) : (
+              <div className="relative z-10 w-full max-w-2xl px-6 text-center">
+                <h3 className="font-bold text-xl mb-3 text-white drop-shadow">
+                  {title === '' ? 'Comunicado Administrativo' : title}
+                </h3>
 
-              <h3 className="font-bold text-lg mb-3 text-gray-100 text-center">
-                {title === '' ? 'Comunicado Administrativo' : title}
-              </h3>
+                <p className="text-white/95 text-base mb-4 break-words drop-shadow">
+                  {message || 'Sua mensagem aparecerá aqui...'}
+                </p>
 
-              <p className="text-gray-300 mb-4 break-words text-center">
-                {message || 'Sua mensagem aparecerá aqui...'}
-              </p>
-
-              <div className="text-sm text-gray-400 border-t pt-3 text-center">
-                <div>Administração: {user?.nome}</div>
-                <div className="text-xs mt-1">{Dates}</div>
+                <div className="text-sm text-white/80 drop-shadow">
+                  <span>Administração: {user?.nome}</span>
+                  <span className="mx-2">•</span>
+                  <span>{Dates}</span>
+                </div>
               </div>
-            </div>
+            )}
 
             {url && (
               <div className="absolute bottom-6 right-10 z-20 ring-4 ring-black/20 rounded-sm">

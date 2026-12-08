@@ -9,7 +9,10 @@ interface Postagem {
   gradiente?: string;
   url?: string;
   imagem?: File;
+  card?: boolean;
+  opacidade?: number;
 }
+
 const DEFAULT_TEMPLATE =
   'linear-gradient(135deg, rgb(0, 180, 166), rgb(0, 139, 122))';
 
@@ -20,8 +23,11 @@ export function useAnnouncement() {
   const [id, setId] = useState<number | null>(null);
   const [template, setTemplate] = useState(DEFAULT_TEMPLATE);
   const [url, setUrl] = useState('');
-
+  const [card, setCard] = useState(true);
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
+  const [selectedSector, setSelectedSector] = useState('');
+  const deferredMessage = useDeferredValue(message);
+  const [opacity, setOpacity] = useState<number>(100);
 
   const handleAnnouncement = useCallback(async () => {
     try {
@@ -39,15 +45,16 @@ export function useAnnouncement() {
       setTitle(result.titulo ?? '');
       setId(result.id ?? null);
       setTemplate(result.gradiente || DEFAULT_TEMPLATE);
-      setUploadedImage(result.imagem);
+      setUrl(result.url ?? '');
+      setCard(result.card ?? true);
+      if (typeof result.opacidade === 'number') {
+        setOpacity(result.opacidade);
+      }
+      setUploadedImage(result.imagem ?? null);
     } catch (error) {
       console.error(error);
     }
   }, [identify]);
-
-  const [selectedSector, setSelectedSector] = useState('');
-  const deferredMessage = useDeferredValue(message);
-  const [opacity, setOpacity] = useState<number>(100);
 
   useEffect(() => {
     if (identify) {
@@ -74,5 +81,7 @@ export function useAnnouncement() {
     identify,
     url,
     setUrl,
+    card,
+    setCard,
   };
 }

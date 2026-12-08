@@ -28,6 +28,8 @@ export function AnnouncementPage() {
     handleAnnouncement,
     url,
     setUrl,
+    card,
+    setCard,
   } = useAnnouncement();
 
   const [data, setData] = useState(null);
@@ -81,6 +83,8 @@ export function AnnouncementPage() {
               setOpacity={setOpacity}
               url={url}
               setUrl={setUrl}
+              card={card}
+              setCard={setCard}
             />
           </div>
           <PageButton
@@ -97,6 +101,7 @@ export function AnnouncementPage() {
             opacity={opacity}
             title={title}
             url={url}
+            card={card}
           />
         </div>
       </div>
