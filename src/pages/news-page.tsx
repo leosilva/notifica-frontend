@@ -102,7 +102,7 @@ export function NewsPage() {
         style={{ background: bgStyle || '#000000' }}
       />
 
-      <div className="w-full max-w-[90vw] sm:max-w-[80vw] lg:max-w-[60vw] mx-auto relative z-10 flex justify-center items-center">
+      <div className="w-full max-w-[90vw] sm:max-w-[80vw] lg:max-w-[60vw] sm:max-h-[80vh] mx-auto relative z-10 flex justify-center items-center">
         {!!news.length && (
           <Carousel
             setApi={setApi}
