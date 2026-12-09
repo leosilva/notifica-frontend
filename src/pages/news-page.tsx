@@ -106,7 +106,7 @@ export function NewsPage() {
   const hasValidUrl = isCardEnabled && currentUrl && currentUrl.trim() !== '';
 
   return (
-    <div className="fixed inset-0 w-screen h-screen flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 md:px-8 lg:px-12 bg-slate-400">
+    <div className="fixed inset-0 w-screen h-dvh flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 md:px-8 lg:px-12 bg-slate-400">
       <div
         className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out blur-sm scale-105 pointer-events-none"
         style={{
@@ -115,12 +115,12 @@ export function NewsPage() {
         }}
       />
 
-      <div className="w-full max-w-[85vw] sm:max-w-[540px] md:max-w-[620px] lg:max-w-[680px] max-h-[75vh] mx-auto relative z-10 flex justify-center items-center scale-[0.75] sm:scale-[0.80] origin-center">
+      <div className="w-full max-w-[85vw] sm:max-w-[540px] md:max-w-[620px] lg:max-w-[680px] mx-auto relative z-10 flex justify-center items-center scale-[0.75] sm:scale-[0.80] -translate-y-4 sm:-translate-y-6 origin-center">
         {!!news.length && (
           <Carousel
             setApi={setApi}
             opts={{ loop: true, watchDrag: true }}
-            className="w-full flex items-center justify-center"
+            className="w-full"
           >
             <CarouselContent className="-ml-0 flex items-center">
               {news.map((item, index) => {
@@ -129,7 +129,7 @@ export function NewsPage() {
                 return (
                   <CarouselItem
                     key={item.id || index}
-                    className="pl-0 flex justify-center items-center w-full max-h-[75vh]"
+                    className="pl-0 flex justify-center items-center w-full"
                   >
                     {itemCardEnabled &&
                       (item.tipo === 'noticia' ? (
