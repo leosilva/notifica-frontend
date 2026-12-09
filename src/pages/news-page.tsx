@@ -105,8 +105,11 @@ export function NewsPage() {
   const currentUrl = currentItem?.url;
   const hasValidUrl = isCardEnabled && currentUrl && currentUrl.trim() !== '';
 
-    return (
-    <div className="fixed inset-0 z-0 flex items-center justify-center overflow-hidden bg-slate-400">
+  return (
+    <div
+      className="fixed inset-0 z-0 flex items-center justify-center overflow-hidden bg-slate-400"
+      style={{ fontSize: 'min(1vh, 0.5625vw)' }} // 1em = unidade base da tela
+    >
       {/* Fundo */}
       <div
         className="pointer-events-none absolute inset-0 h-full w-full scale-105 blur-sm transition-all duration-700 ease-in-out"
@@ -116,7 +119,8 @@ export function NewsPage() {
         }}
       />
 
-      <div className="relative z-10 w-[76vw] max-w-[1400px]">
+      {/* Área do card */}
+      <div className="relative z-10 w-[60vw]">
         {!!news.length && (
           <Carousel
             setApi={setApi}
@@ -157,14 +161,15 @@ export function NewsPage() {
         )}
       </div>
 
+      {/* QR code */}
       {hasValidUrl && (
-        <div className="fixed bottom-[3vh] right-[1.5vw] z-20 rounded-xl bg-white p-[0.8vh] shadow-2xl">
+        <div className="fixed bottom-[3em] right-[3em] z-20 rounded-[1.2em] bg-white p-[0.8em] shadow-2xl">
           <img
             src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=000000&data=${encodeURIComponent(
               currentUrl,
             )}`}
             alt="QR Code para o link fornecido"
-            className="h-[16vh] min-h-24 w-[16vh] min-w-24"
+            className="h-[15em] w-[15em]"
             loading="lazy"
           />
         </div>
