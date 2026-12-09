@@ -115,7 +115,7 @@ export function NewsPage() {
         }}
       />
 
-      <div className="w-full max-w-[90vw] sm:max-w-[82vw] md:max-w-[720px] lg:max-w-[860px] xl:max-w-[960px] max-h-[82vh] mx-auto relative z-10 flex justify-center items-center">
+      <div className="w-full max-w-[85vw] sm:max-w-[540px] md:max-w-[620px] lg:max-w-[680px] max-h-[75vh] mx-auto relative z-10 flex justify-center items-center scale-[0.75] sm:scale-[0.80] origin-center">
         {!!news.length && (
           <Carousel
             setApi={setApi}
@@ -129,7 +129,7 @@ export function NewsPage() {
                 return (
                   <CarouselItem
                     key={item.id || index}
-                    className="pl-0 flex justify-center items-center w-full max-h-[82vh]"
+                    className="pl-0 flex justify-center items-center w-full max-h-[75vh]"
                   >
                     {itemCardEnabled &&
                       (item.tipo === 'noticia' ? (
@@ -155,15 +155,14 @@ export function NewsPage() {
         )}
       </div>
 
-
       {hasValidUrl && (
-        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 md:bottom-6 md:right-6 lg:bottom-8 lg:right-8 z-20 ring-4 ring-black/20 rounded-md">
+        <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 ring-2 ring-black/20 rounded-md">
           <img
-            src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=000000&data=${encodeURIComponent(
+            src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=000000&data=${encodeURIComponent(
               currentUrl,
             )}`}
             alt="QR Code para o link fornecido"
-            className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded bg-white p-1.5 md:p-2 shadow-lg"
+            className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded bg-white p-1 shadow-lg"
             loading="lazy"
           />
         </div>
