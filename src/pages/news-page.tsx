@@ -105,17 +105,18 @@ export function NewsPage() {
   const currentUrl = currentItem?.url;
   const hasValidUrl = isCardEnabled && currentUrl && currentUrl.trim() !== '';
 
-  return (
-    <div className="fixed inset-0 w-screen h-dvh flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 md:px-8 lg:px-12 bg-slate-400">
+    return (
+    <div className="fixed inset-0 z-0 flex items-center justify-center overflow-hidden bg-slate-400">
+      {/* Fundo */}
       <div
-        className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out blur-sm scale-105 pointer-events-none"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-105 blur-sm transition-all duration-700 ease-in-out"
         style={{
           background: bgStyle || '#000000',
           opacity: currentOpacity,
         }}
       />
 
-      <div className="w-full max-w-[92vw] sm:max-w-[760px] md:max-w-[880px] lg:max-w-[1000px] mx-auto relative z-10 flex justify-center items-center scale-[0.75] sm:scale-[0.80] -translate-y-4 sm:-translate-y-6 origin-center">
+      <div className="relative z-10 w-[76vw] max-w-[1400px]">
         {!!news.length && (
           <Carousel
             setApi={setApi}
@@ -129,7 +130,7 @@ export function NewsPage() {
                 return (
                   <CarouselItem
                     key={item.id || index}
-                    className="pl-0 flex justify-center items-center w-full"
+                    className="flex w-full items-center justify-center pl-0"
                   >
                     {itemCardEnabled &&
                       (item.tipo === 'noticia' ? (
@@ -139,6 +140,7 @@ export function NewsPage() {
                           avatar={item.imagem ?? ''}
                           author={item.autor?.nome ?? ''}
                           fonte={item.fonte ?? ''}
+                          date={new Date(item.atualizado_em).toLocaleDateString('pt-BR')}
                         />
                       ) : (
                         <StudentCard
@@ -156,13 +158,13 @@ export function NewsPage() {
       </div>
 
       {hasValidUrl && (
-        <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 ring-2 ring-black/20 rounded-md">
+        <div className="fixed bottom-[3vh] right-[1.5vw] z-20 rounded-xl bg-white p-[0.8vh] shadow-2xl">
           <img
-            src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=000000&data=${encodeURIComponent(
+            src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=000000&data=${encodeURIComponent(
               currentUrl,
             )}`}
             alt="QR Code para o link fornecido"
-            className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded bg-white p-1 shadow-lg"
+            className="h-[16vh] min-h-24 w-[16vh] min-w-24"
             loading="lazy"
           />
         </div>
