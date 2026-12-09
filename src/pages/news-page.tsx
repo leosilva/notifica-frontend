@@ -115,7 +115,7 @@ export function NewsPage() {
         }}
       />
 
-      <div className="w-full max-w-[85vw] sm:max-w-[540px] md:max-w-[620px] lg:max-w-[680px] mx-auto relative z-10 flex justify-center items-center scale-[0.75] sm:scale-[0.80] -translate-y-4 sm:-translate-y-6 origin-center">
+      <div className="w-full max-w-[92vw] sm:max-w-[760px] md:max-w-[880px] lg:max-w-[1000px] mx-auto relative z-10 flex justify-center items-center scale-[0.75] sm:scale-[0.80] -translate-y-4 sm:-translate-y-6 origin-center">
         {!!news.length && (
           <Carousel
             setApi={setApi}
