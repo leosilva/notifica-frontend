@@ -106,7 +106,7 @@ export function NewsPage() {
   const hasValidUrl = isCardEnabled && currentUrl && currentUrl.trim() !== '';
 
   return (
-    <div className="fixed inset-0 w-screen h-screen flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 lg:px-8 bg-slate-400">
+    <div className="fixed inset-0 w-screen h-screen flex justify-center items-center z-0 overflow-hidden px-4 sm:px-6 md:px-8 lg:px-12 bg-slate-400">
       <div
         className="absolute inset-0 w-full h-full transition-all duration-700 ease-in-out blur-sm scale-105 pointer-events-none"
         style={{
@@ -115,7 +115,7 @@ export function NewsPage() {
         }}
       />
 
-      <div className="w-full max-w-[90vw] sm:max-w-[80vw] lg:max-w-[60vw] sm:max-h-[80vh] mx-auto relative z-10 flex justify-center items-center">
+      <div className="w-full max-w-[92vw] sm:max-w-[85vw] md:max-w-[75vw] lg:max-w-[65vw] xl:max-w-[55vw] max-h-[85vh] md:max-h-[82vh] lg:max-h-[80vh] mx-auto relative z-10 flex justify-center items-center">
         {!!news.length && (
           <Carousel
             setApi={setApi}
@@ -156,13 +156,13 @@ export function NewsPage() {
       </div>
 
       {hasValidUrl && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 lg:bottom-8 lg:right-8 z-20 ring-4 ring-black/20 rounded-md">
+        <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 md:bottom-6 md:right-6 lg:bottom-8 lg:right-8 z-20 ring-4 ring-black/20 rounded-md">
           <img
             src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=000000&data=${encodeURIComponent(
               currentUrl,
             )}`}
             alt="QR Code para o link fornecido"
-            className="w-24 h-24 sm:w-28 sm:h-28 lg:w-36 lg:h-36 rounded bg-white p-1.5 sm:p-2 shadow-lg"
+            className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 lg:w-36 lg:h-36 rounded bg-white p-1.5 md:p-2 shadow-lg"
             loading="lazy"
           />
         </div>
