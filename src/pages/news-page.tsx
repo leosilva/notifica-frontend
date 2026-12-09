@@ -115,12 +115,12 @@ export function NewsPage() {
         }}
       />
 
-      <div className="w-full max-w-[92vw] sm:max-w-[85vw] md:max-w-[75vw] lg:max-w-[65vw] xl:max-w-[55vw] max-h-[85vh] md:max-h-[82vh] lg:max-h-[80vh] mx-auto relative z-10 flex justify-center items-center">
+      <div className="w-full max-w-[90vw] sm:max-w-[82vw] md:max-w-[720px] lg:max-w-[860px] xl:max-w-[960px] max-h-[82vh] mx-auto relative z-10 flex justify-center items-center">
         {!!news.length && (
           <Carousel
             setApi={setApi}
             opts={{ loop: true, watchDrag: true }}
-            className="w-full"
+            className="w-full flex items-center justify-center"
           >
             <CarouselContent className="-ml-0 flex items-center">
               {news.map((item, index) => {
@@ -129,7 +129,7 @@ export function NewsPage() {
                 return (
                   <CarouselItem
                     key={item.id || index}
-                    className="pl-0 flex justify-center items-center w-full"
+                    className="pl-0 flex justify-center items-center w-full max-h-[82vh]"
                   >
                     {itemCardEnabled &&
                       (item.tipo === 'noticia' ? (
@@ -154,6 +154,7 @@ export function NewsPage() {
           </Carousel>
         )}
       </div>
+
 
       {hasValidUrl && (
         <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 md:bottom-6 md:right-6 lg:bottom-8 lg:right-8 z-20 ring-4 ring-black/20 rounded-md">
