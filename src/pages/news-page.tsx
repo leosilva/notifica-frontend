@@ -108,9 +108,8 @@ export function NewsPage() {
   return (
     <div
       className="fixed inset-0 z-0 flex items-center justify-center overflow-hidden bg-slate-400"
-      style={{ fontSize: 'min(1vh, 0.5625vw)' }} // 1em = unidade base da tela
+      style={{ fontSize: 'min(1vh, 0.5625vw)' }} 
     >
-      {/* Fundo */}
       <div
         className="pointer-events-none absolute inset-0 h-full w-full scale-105 blur-sm transition-all duration-700 ease-in-out"
         style={{
@@ -144,7 +143,9 @@ export function NewsPage() {
                           avatar={item.imagem ?? ''}
                           author={item.autor?.nome ?? ''}
                           fonte={item.fonte ?? ''}
-                          date={new Date(item.atualizado_em).toLocaleDateString('pt-BR')}
+                          date={new Date(item.atualizado_em).toLocaleDateString(
+                            'pt-BR',
+                          )}
                         />
                       ) : (
                         <StudentCard

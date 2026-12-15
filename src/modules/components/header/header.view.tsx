@@ -32,9 +32,7 @@ const Header = memo(({ frase, nome, foto }: Type) => {
   }, []);
 
   return (
-    <header
-      className="relative z-10 backdrop-blur-xl border-b bg-emerald-800 dark:bg-emerald-900 border-emerald-800/40 shadow-lg w-full"
-    >
+    <header className="relative z-10 backdrop-blur-xl border-b bg-emerald-800 dark:bg-emerald-900 border-emerald-800/40 shadow-lg w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center gap-4">

@@ -34,7 +34,9 @@ function getCookie(name: string): string | null {
 }
 
 function resolveUrl(path: string): string {
-  return path.startsWith('http') ? path : `${BASE_URL}/${path.replace(/^\/+/, '')}`;
+  return path.startsWith('http')
+    ? path
+    : `${BASE_URL}/${path.replace(/^\/+/, '')}`;
 }
 
 function buildHeaders(options: RequestInit, csrfCookieName: string): Headers {
