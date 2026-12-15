@@ -6,39 +6,42 @@ interface AdmincardProps {
   avatar: string;
   author: string;
   fonte: string;
+  date?: string;
 }
 
-export default function Carouselcard({
+export default function AdminCard({
   title,
   resume,
   author,
   fonte,
+  date,
 }: AdmincardProps) {
   return (
-    <div className="w-full h-auto rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-10 lg:p-16 bg-black/20 backdrop-blur-md border border-white/20">
-      <div className="flex items-center justify-center mb-4 sm:mb-6 lg:mb-8">
-        <MapPin className="h-5 w-5 sm:h-6 sm:w-6 lg:h-8 lg:w-8 text-amber-50 mx-1.5 sm:mx-2 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]" />
-        <span className="font-semibold text-amber-50 text-lg sm:text-2xl lg:text-3xl uppercase tracking-wide drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+    <div className="flex max-h-[82em] w-full flex-col justify-center gap-[2.8em] overflow-hidden rounded-[2.6em] border border-white/20 bg-black/35 px-[5em] py-[4.8em] shadow-2xl backdrop-blur-md">
+      {/* Cabeçalho */}
+      <div className="flex items-center justify-center gap-[0.4em] text-[2.4em] text-amber-50 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+        <MapPin className="h-[1.1em] w-[1.1em]" />
+        <span className="font-semibold uppercase tracking-wide">
           {author === '' ? 'NOTÍCIA' : 'AVISO'}
         </span>
       </div>
 
-      <h3 className="font-bold text-3xl sm:text-3xl lg:text-8xl xl:text-[3rem] leading-tight mb-6 sm:mb-8 lg:mb-10  text-center p-1 sm:p-2 break-words drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
+      {/* Título */}
+      <h3 className="line-clamp-3 text-balance break-words text-center text-[4.4em] font-bold leading-[1.15] text-amber-400 sm:text-blue-600 md:text-red-700 lg:text-green-500 xl:text-purple-600 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
         {title === '' ? 'Comunicado Administrativo' : title}
       </h3>
 
-      <p className="text-white/95 mb-10 sm:mb-11 lg:mb-15 break-words text-center text-lg sm:text-xl lg:text-3xl leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+      {/* Resumo */}
+      <p className="line-clamp-5 break-words text-center text-[2.6em] leading-relaxed text-white/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
         {resume}
       </p>
 
       {/* Rodapé */}
-      <div className="text-white/90 border-t border-white/30 text-base sm:text-xl lg:text-3xl pt-4 sm:pt-5 text-center drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+      <div className="border-t border-white/30 pt-[2em] text-center text-[2.4em] text-white/90 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
         <div>
           {fonte ? `fonte: ${fonte}` : author ? `Administração: ${author}` : ''}
         </div>
-        <div className="text-xs sm:text-sm lg:text-lg p-1.5 sm:p-2 text-white/80">
-          18/10/2026
-        </div>
+        {date && <div className="text-[0.68em] text-white/80">{date}</div>}
       </div>
     </div>
   );
