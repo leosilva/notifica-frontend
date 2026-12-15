@@ -9,7 +9,7 @@ interface AdmincardProps {
   date?: string;
 }
 
-export function AdminCard({
+export default function AdminCard({
   title,
   resume,
   author,
