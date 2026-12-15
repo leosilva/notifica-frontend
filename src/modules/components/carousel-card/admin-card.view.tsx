@@ -19,7 +19,7 @@ export function AdminCard({
   return (
     <div className="flex max-h-[92em] w-full flex-col justify-center gap-[3.2em] overflow-hidden rounded-[3em] border border-white/20 bg-black/35 px-[6.5em] py-[6em] shadow-2xl backdrop-blur-md">
       {/* Cabeçalho */}
-      <div className="flex items-center justify-center gap-[0.4em] text-[2.9em] text-amber-400 sm:text-blue-600 md:text-red-700 lg:text-green-500 xl:text-purple-600 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+      <div className="flex items-center justify-center gap-[0.4em] text-[2.9em] text-amber-50 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
         <MapPin className="h-[1.1em] w-[1.1em]" />
         <span className="font-semibold uppercase tracking-wide">
           {author === '' ? 'NOTÍCIA' : 'AVISO'}
@@ -27,7 +27,7 @@ export function AdminCard({
       </div>
 
       {/* Título */}
-      <h3 className="line-clamp-3 text-balance break-words text-center text-[5.2em] font-bold leading-[1.15] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
+      <h3 className="line-clamp-3 text-balance break-words text-center text-[5.2em] font-bold leading-[1.15]  text-amber-400 sm:text-blue-600 md:text-red-700 lg:text-green-500 xl:text-purple-600 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
         {title === '' ? 'Comunicado Administrativo' : title}
       </h3>
 
