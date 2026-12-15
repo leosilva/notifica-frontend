@@ -28,7 +28,8 @@ export function AdminCard({
 
       {/* Título */}
       <h3 className="line-clamp-3 text-balance break-words text-center text-[5.2em] font-bold leading-[1.15]  text-amber-400 sm:text-blue-600 md:text-red-700 lg:text-green-500 xl:text-purple-600 drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
-        {title === '' ? 'Comunicado Administrativo' : title}
+        {/* {title === '' ? 'Comunicado Administrativo' : title} */}
+        oi
       </h3>
 
       {/* Resumo */}
