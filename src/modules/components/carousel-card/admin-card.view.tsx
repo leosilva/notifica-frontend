@@ -23,7 +23,7 @@ export default function Carouselcard({
         </span>
       </div>
 
-      <h3 className="font-bold text-3xl sm:text-3xl lg:text-8xl xl:text-[3rem] leading-tight mb-6 sm:mb-8 lg:mb-10 text-white text-center p-1 sm:p-2 break-words drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
+      <h3 className="font-bold text-3xl sm:text-3xl lg:text-8xl xl:text-[3rem] leading-tight mb-6 sm:mb-8 lg:mb-10 text-emerald-400 sm:text-amber-200 lg:text-blue-500 xl:text-purple-500 text-center p-1 sm:p-2 break-words drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
         {title === '' ? 'Comunicado Administrativo' : title}
       </h3>
 
