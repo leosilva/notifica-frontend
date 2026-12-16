@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Maximize2, Minimize2 } from 'lucide-react'; // opcional, se usar lucide-react
+import { Maximize2, Minimize2 } from 'lucide-react';
 import {
   Carousel,
   type CarouselApi,
@@ -36,6 +36,16 @@ export function NewsPage() {
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
+  const enterFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch {
+      // Navegadores bloqueiam fullscreen automático sem gesto do usuário
+    }
+  }, []);
+
   const toggleFullscreen = useCallback(async () => {
     try {
       if (!document.fullscreenElement) {
@@ -54,10 +64,26 @@ export function NewsPage() {
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    // 1. Tenta entrar em tela cheia imediatamente ao carregar
+    enterFullscreen();
+
+    // 2. Fallback: se o navegador bloqueou, tenta no primeiro clique/toque
+    const handleFirstInteraction = () => {
+      if (!document.fullscreenElement) {
+        enterFullscreen();
+      }
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, {
+      once: true,
+    });
+
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      window.removeEventListener('pointerdown', handleFirstInteraction);
     };
-  }, []);
+  }, [enterFullscreen]);
 
   const fetchNews = useCallback(async () => {
     try {
