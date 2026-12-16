@@ -262,7 +262,7 @@ const AdminMessageArea = memo((props: Types) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label
                 htmlFor="titulo"
@@ -300,7 +300,7 @@ const AdminMessageArea = memo((props: Types) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1">
               <Label
                 htmlFor="periodo de exibição"
@@ -315,6 +315,7 @@ const AdminMessageArea = memo((props: Types) => {
                 onChange={handleTitleChange}
                 id="Data inicial"
                 type="date"
+                placeholder="digite a data inicial"
               />
             </div>
 
