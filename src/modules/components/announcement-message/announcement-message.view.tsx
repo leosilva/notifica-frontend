@@ -299,8 +299,8 @@ const AdminMessageArea = memo((props: Types) => {
               />
             </div>
           </div>
-                  <p className='mb-0 pb-0 text-sm font-bold' >Periodo de exibição</p>
-          <div className="grid grid-cols-3 gap-3">
+                  <p className='mb-0 pb-0 text-xs font-medium text-zinc-800 dark:text-zinc-200' >Periodo de exibição</p>
+          <div className="grid grid-cols-4 gap-3">
             <div className="space-y-1">
               <Input
                 name="Data inicial"
@@ -313,7 +313,7 @@ const AdminMessageArea = memo((props: Types) => {
               />
             </div>
 
-            <p>
+            <p className='text-center'>
                a
             </p>
 
