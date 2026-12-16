@@ -34,6 +34,21 @@ export function NewsPage() {
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
+  useEffect(() => {
+    const toggleFullscreen = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    document.documentElement.requestFullscreen().catch(() => {});
+    window.addEventListener('click', toggleFullscreen);
+
+    return () => window.removeEventListener('click', toggleFullscreen);
+  }, []);
+
   const fetchNews = useCallback(async () => {
     try {
       const response = await fetch(`/api/carrossel`);
@@ -108,7 +123,7 @@ export function NewsPage() {
   return (
     <div
       className="fixed inset-0 z-0 flex items-center justify-center overflow-hidden bg-slate-400"
-      style={{ fontSize: 'min(1vh, 0.5625vw)' }} 
+      style={{ fontSize: 'min(1vh, 0.5625vw)' }}
     >
       <div
         className="pointer-events-none absolute inset-0 h-full w-full scale-105 blur-sm transition-all duration-700 ease-in-out"
