@@ -300,6 +300,40 @@ const AdminMessageArea = memo((props: Types) => {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <Label
+                htmlFor="periodo de exibição"
+                className="text-xs font-medium text-zinc-800 dark:text-zinc-200"
+              >
+                Periodo de exibição
+              </Label>
+              <Input
+                name="Data inicial"
+                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
+                value={title}
+                onChange={handleTitleChange}
+                id="Data inicial"
+                type="date"
+              />
+            </div>
+
+            <p>
+               a
+            </p>
+
+            <div className="space-y-1">
+              <Input
+                name="data de finalização"
+                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
+                value={url ?? ''}
+                onChange={(e) => setUrl(e.target.value)}
+                id="Data de finalização"
+                type="date"
+              />
+            </div>
+          </div>
+
           {setExpiration && (
             <div className="space-y-1">
               <Label
