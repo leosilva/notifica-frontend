@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Maximize2, Minimize2 } from 'lucide-react'; // opcional, se usar lucide-react
 import {
   Carousel,
   type CarouselApi,
@@ -30,9 +31,33 @@ export function NewsPage() {
   const [news, setNews] = useState<News[]>([]);
   const [api, setApi] = useState<CarouselApi>();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [bgStyle, setBgStyle] = useState(
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error('Erro ao alternar tela cheia:', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   const fetchNews = useCallback(async () => {
     try {
@@ -108,7 +133,7 @@ export function NewsPage() {
   return (
     <div
       className="fixed inset-0 z-0 flex items-center justify-center overflow-hidden bg-slate-400"
-      style={{ fontSize: 'min(1vh, 0.5625vw)' }} 
+      style={{ fontSize: 'min(1vh, 0.5625vw)' }}
     >
       <div
         className="pointer-events-none absolute inset-0 h-full w-full scale-105 blur-sm transition-all duration-700 ease-in-out"
@@ -117,6 +142,27 @@ export function NewsPage() {
           opacity: currentOpacity,
         }}
       />
+
+      {/* Botão de tela cheia */}
+      <button
+        type="button"
+        onClick={toggleFullscreen}
+        aria-label={isFullscreen ? 'Sair da tela cheia' : 'Abrir em tela cheia'}
+        title={isFullscreen ? 'Sair da tela cheia' : 'Abrir em tela cheia'}
+        className="fixed top-[3em] right-[3em] z-20 flex items-center gap-[0.8em] rounded-[1em] bg-black/50 px-[1.6em] py-[1.1em] text-[1.8em] font-medium text-white backdrop-blur-md transition hover:bg-black/70 active:scale-95"
+      >
+        {isFullscreen ? (
+          <>
+            <Minimize2 className="h-[1.2em] w-[1.2em]" />
+            <span>Sair da tela cheia</span>
+          </>
+        ) : (
+          <>
+            <Maximize2 className="h-[1.2em] w-[1.2em]" />
+            <span>Tela cheia</span>
+          </>
+        )}
+      </button>
 
       {/* Área do card */}
       <div className="relative z-10 w-[60vw]">
