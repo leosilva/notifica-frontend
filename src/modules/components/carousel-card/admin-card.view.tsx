@@ -32,7 +32,7 @@ export default function AdminCard({
       </h3>
 
       {/* Resumo */}
-      <p className="line-clamp-5 break-words text-center text-[2.6em] leading-relaxed text-gray-400/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+      <p className="line-clamp-5 break-words text-center text-[2.6em] leading-relaxed text-gray-300/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
         {resume}
       </p>
 
