@@ -19,7 +19,7 @@ export default function AdminCard({
   return (
     <div className="flex max-h-[82em] w-full flex-col justify-center gap-[2.8em] overflow-hidden rounded-[2.6em] border border-white/20 bg-black/35 px-[5em] py-[4.8em] shadow-2xl backdrop-blur-md">
       {/* Cabeçalho */}
-      <div className="flex items-center justify-center gap-[0.4em] text-[2.4em] text-white bg-gray-400/60 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+      <div className="flex items-center justify-center gap-[0.4em] text-[2.4em] text-amber-100  drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
         <MapPin className="h-[1.1em] w-[1.1em]" />
         <span className="font-semibold uppercase tracking-wide pt-2 ">
           {author === '' ? 'NOTÍCIA' : 'AVISO'}
@@ -32,7 +32,7 @@ export default function AdminCard({
       </h3>
 
       {/* Resumo */}
-      <p className="line-clamp-5 break-words text-center text-[2.6em] leading-relaxed text-gray-600/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+      <p className="line-clamp-5 break-words text-center text-[2.6em] leading-relaxed text-gray-400/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
         {resume}
       </p>
 
