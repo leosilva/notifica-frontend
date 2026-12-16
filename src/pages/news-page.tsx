@@ -78,21 +78,23 @@ export function NewsPage() {
     const handleFullscreenChange = () => {
       const active = Boolean(document.fullscreenElement);
       setIsFullscreen(active);
-
       if (!active) {
         enteredByScreenClickRef.current = false;
       }
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
-
-    // Tenta entrar assim que carrega
     enterFullscreen();
 
-    // 1º clique na tela: entra em fullscreen | 2º clique na tela: sai do fullscreen
-    const handleScreenPointerDown = async (event: PointerEvent) => {
+    const handleScreenClick = async (event: MouseEvent) => {
       const target = event.target as Node | null;
-      if (fullscreenButtonRef.current && target && fullscreenButtonRef.current.contains(target)) {
+
+      // Ignora cliques no botão dedicado (ele já tem o próprio onClick)
+      if (
+        fullscreenButtonRef.current &&
+        target &&
+        fullscreenButtonRef.current.contains(target)
+      ) {
         return;
       }
 
@@ -101,7 +103,7 @@ export function NewsPage() {
           await document.documentElement.requestFullscreen();
           enteredByScreenClickRef.current = true;
         } catch {
-          // Ignora se bloqueado
+          // Bloqueado pelo navegador
         }
       } else if (enteredByScreenClickRef.current) {
         enteredByScreenClickRef.current = false;
@@ -109,13 +111,14 @@ export function NewsPage() {
       }
     };
 
-    window.addEventListener('pointerdown', handleScreenPointerDown);
+    window.addEventListener('click', handleScreenClick);
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      window.removeEventListener('pointerdown', handleScreenPointerDown);
+      window.removeEventListener('click', handleScreenClick);
     };
   }, [enterFullscreen, exitFullscreen]);
+
 
   const fetchNews = useCallback(async () => {
     try {
