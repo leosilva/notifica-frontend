@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Maximize2, Minimize2 } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   Carousel,
   type CarouselApi,
@@ -31,81 +30,41 @@ export function NewsPage() {
   const [news, setNews] = useState<News[]>([]);
   const [api, setApi] = useState<CarouselApi>();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [bgStyle, setBgStyle] = useState(
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
-  // Controla se a tela cheia foi aberta pelo clique na tela
-  const enteredByScreenClickRef = useRef(false);
-  const fullscreenButtonRef = useRef<HTMLButtonElement | null>(null);
-
   const enterFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      if (
+        !document.fullscreenElement &&
+        document.documentElement.requestFullscreen
+      ) {
         await document.documentElement.requestFullscreen();
       }
     } catch {
-      // Navegadores podem bloquear fullscreen automático sem gesto do usuário
+      // Navegadores costumam bloquear fullscreen automático sem clique do usuário
     }
   }, []);
-
-  const exitFullscreen = useCallback(async () => {
-    try {
-      if (document.fullscreenElement && document.exitFullscreen) {
-        await document.exitFullscreen();
-      }
-    } catch (error) {
-      console.error('Erro ao sair da tela cheia:', error);
-    }
-  }, []);
-
 
   useEffect(() => {
-    const handleFullscreenChange = () => {
-      const active = Boolean(document.fullscreenElement);
-      setIsFullscreen(active);
-      if (!active) {
-        enteredByScreenClickRef.current = false;
-      }
-    };
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    // Tenta entrar assim que a página carrega
     enterFullscreen();
 
-    const handleScreenClick = async (event: MouseEvent) => {
-      const target = event.target as Node | null;
-
-      // Ignora cliques no botão dedicado (ele já tem o próprio onClick)
-      if (
-        fullscreenButtonRef.current &&
-        target &&
-        fullscreenButtonRef.current.contains(target)
-      ) {
-        return;
-      }
-
+    const handleScreenClick = () => {
       if (!document.fullscreenElement) {
-        try {
-          await document.documentElement.requestFullscreen();
-          enteredByScreenClickRef.current = true;
-        } catch {
-          // Bloqueado pelo navegador
-        }
-      } else if (enteredByScreenClickRef.current) {
-        enteredByScreenClickRef.current = false;
-        await exitFullscreen();
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
       }
     };
 
     window.addEventListener('click', handleScreenClick);
 
     return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
       window.removeEventListener('click', handleScreenClick);
     };
-  }, [enterFullscreen, exitFullscreen]);
-
+  }, [enterFullscreen]);
 
   const fetchNews = useCallback(async () => {
     try {
@@ -190,7 +149,6 @@ export function NewsPage() {
           opacity: currentOpacity,
         }}
       />
-
 
       {/* Área do card */}
       <div className="relative z-10 w-[60vw]">
