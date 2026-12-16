@@ -21,7 +21,7 @@ export default function AdminCard({
       {/* Cabeçalho */}
       <div className="flex items-center justify-center gap-[0.4em] text-[2.4em] text-amber-100   drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
         <MapPin className="h-[1.1em] w-[1.1em]" />
-        <span className="font-semibold uppercase tracking-wide pt text-amber-100">
+        <span className="font-semibold uppercase tracking-wide pt bg-amber-100">
           {author === '' ? 'NOTÍCIA' : 'AVISO'}
         </span>
       </div>
