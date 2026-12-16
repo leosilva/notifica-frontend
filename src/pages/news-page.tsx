@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Maximize2, Minimize2 } from 'lucide-react';
 import {
   Carousel,
@@ -36,43 +36,86 @@ export function NewsPage() {
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
+  // Controla se a tela cheia foi aberta pelo clique na tela
+  const enteredByScreenClickRef = useRef(false);
+  const fullscreenButtonRef = useRef<HTMLButtonElement | null>(null);
+
   const enterFullscreen = useCallback(async () => {
     try {
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
         await document.documentElement.requestFullscreen();
       }
     } catch {
+      // Navegadores podem bloquear fullscreen automático sem gesto do usuário
     }
   }, []);
 
+  const exitFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error('Erro ao sair da tela cheia:', error);
+    }
+  }, []);
 
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        enteredByScreenClickRef.current = false;
+        await document.documentElement.requestFullscreen();
+      } else {
+        enteredByScreenClickRef.current = false;
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error('Erro ao alternar tela cheia:', error);
+    }
+  }, []);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+
+      if (!active) {
+        enteredByScreenClickRef.current = false;
+      }
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
 
+    // Tenta entrar assim que carrega
     enterFullscreen();
 
-    const handleFirstInteraction = () => {
+    // 1º clique na tela: entra em fullscreen | 2º clique na tela: sai do fullscreen
+    const handleScreenPointerDown = async (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (fullscreenButtonRef.current && target && fullscreenButtonRef.current.contains(target)) {
+        return;
+      }
+
       if (!document.fullscreenElement) {
-        enterFullscreen();
-      } else {
-        document.exitFullscreen();
+        try {
+          await document.documentElement.requestFullscreen();
+          enteredByScreenClickRef.current = true;
+        } catch {
+          // Ignora se bloqueado
+        }
+      } else if (enteredByScreenClickRef.current) {
+        enteredByScreenClickRef.current = false;
+        await exitFullscreen();
       }
     };
 
-    window.addEventListener('pointerdown', handleFirstInteraction, {
-      once: true,
-    });
+    window.addEventListener('pointerdown', handleScreenPointerDown);
 
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('pointerdown', handleScreenPointerDown);
     };
-  }, [enterFullscreen]);
+  }, [enterFullscreen, exitFullscreen]);
 
   const fetchNews = useCallback(async () => {
     try {
@@ -158,6 +201,27 @@ export function NewsPage() {
         }}
       />
 
+      {/* Botão de tela cheia */}
+      <button
+        ref={fullscreenButtonRef}
+        type="button"
+        onClick={toggleFullscreen}
+        aria-label={isFullscreen ? 'Sair da tela cheia' : 'Abrir em tela cheia'}
+        title={isFullscreen ? 'Sair da tela cheia' : 'Abrir em tela cheia'}
+        className="fixed top-[3em] right-[3em] z-20 flex items-center gap-[0.8em] rounded-[1em] bg-black/50 px-[1.6em] py-[1.1em] text-[1.8em] font-medium text-white backdrop-blur-md transition hover:bg-black/70 active:scale-95"
+      >
+        {isFullscreen ? (
+          <>
+            <Minimize2 className="h-[1.2em] w-[1.2em]" />
+            <span>Sair da tela cheia</span>
+          </>
+        ) : (
+          <>
+            <Maximize2 className="h-[1.2em] w-[1.2em]" />
+            <span>Tela cheia</span>
+          </>
+        )}
+      </button>
 
       {/* Área do card */}
       <div className="relative z-10 w-[60vw]">
