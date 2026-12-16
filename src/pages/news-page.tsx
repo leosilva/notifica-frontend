@@ -34,37 +34,75 @@ export function NewsPage() {
     'linear-gradient(to bottom right, #3b82f6, #1d4ed8)',
   );
 
-  const enterFullscreen = useCallback(async () => {
+  const requestFull = useCallback(async () => {
+    const docEl = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+
     try {
-      if (
-        !document.fullscreenElement &&
-        document.documentElement.requestFullscreen
-      ) {
-        await document.documentElement.requestFullscreen();
+      if (docEl.requestFullscreen) {
+        await docEl.requestFullscreen();
+      } else if (docEl.webkitRequestFullscreen) {
+        await docEl.webkitRequestFullscreen();
       }
     } catch {
-      // Navegadores costumam bloquear fullscreen automático sem clique do usuário
+    }
+  }, []);
+
+  const exitFull = useCallback(async () => {
+    const doc = document as Document & {
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+
+    try {
+      if (doc.exitFullscreen) {
+        await doc.exitFullscreen();
+      } else if (doc.webkitExitFullscreen) {
+        await doc.webkitExitFullscreen();
+      }
+    } catch (error) {
+      console.error('Erro ao sair da tela cheia:', error);
     }
   }, []);
 
   useEffect(() => {
-    // Tenta entrar assim que a página carrega
-    enterFullscreen();
+    requestFull();
 
-    const handleScreenClick = () => {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
+    let lastToggleAt = 0;
+
+    const handleToggleFullscreen = () => {
+      const now = Date.now();
+      if (now - lastToggleAt < 400) return;
+      lastToggleAt = now;
+
+      const doc = document as Document & {
+        webkitFullscreenElement?: Element | null;
+      };
+      const isCurrentlyFullscreen = Boolean(
+        doc.fullscreenElement || doc.webkitFullscreenElement,
+      );
+
+      if (!isCurrentlyFullscreen) {
+        requestFull();
+      } else {
+        exitFull();
       }
     };
 
-    window.addEventListener('click', handleScreenClick);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === 'f') {
+        handleToggleFullscreen();
+      }
+    };
+
+    window.addEventListener('click', handleToggleFullscreen);
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.removeEventListener('click', handleScreenClick);
+      window.removeEventListener('click', handleToggleFullscreen);
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [enterFullscreen]);
+  }, [requestFull, exitFull]);
 
   const fetchNews = useCallback(async () => {
     try {
