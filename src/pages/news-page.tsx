@@ -60,19 +60,6 @@ export function NewsPage() {
     }
   }, []);
 
-  const toggleFullscreen = useCallback(async () => {
-    try {
-      if (!document.fullscreenElement) {
-        enteredByScreenClickRef.current = false;
-        await document.documentElement.requestFullscreen();
-      } else {
-        enteredByScreenClickRef.current = false;
-        await document.exitFullscreen();
-      }
-    } catch (error) {
-      console.error('Erro ao alternar tela cheia:', error);
-    }
-  }, []);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -204,27 +191,6 @@ export function NewsPage() {
         }}
       />
 
-      {/* Botão de tela cheia */}
-      <button
-        ref={fullscreenButtonRef}
-        type="button"
-        onClick={toggleFullscreen}
-        aria-label={isFullscreen ? 'Sair da tela cheia' : 'Abrir em tela cheia'}
-        title={isFullscreen ? 'Sair da tela cheia' : 'Abrir em tela cheia'}
-        className="fixed top-[3em] right-[3em] z-20 flex items-center gap-[0.8em] rounded-[1em] bg-black/50 px-[1.6em] py-[1.1em] text-[1.8em] font-medium text-white backdrop-blur-md transition hover:bg-black/70 active:scale-95"
-      >
-        {isFullscreen ? (
-          <>
-            <Minimize2 className="h-[1.2em] w-[1.2em]" />
-            <span>Sair da tela cheia</span>
-          </>
-        ) : (
-          <>
-            <Maximize2 className="h-[1.2em] w-[1.2em]" />
-            <span>Tela cheia</span>
-          </>
-        )}
-      </button>
 
       {/* Área do card */}
       <div className="relative z-10 w-[60vw]">
