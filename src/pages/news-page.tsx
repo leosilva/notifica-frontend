@@ -46,6 +46,7 @@ export function NewsPage() {
         await docEl.webkitRequestFullscreen();
       }
     } catch {
+      // Navegadores podem bloquear fullscreen automático sem gesto do usuário
     }
   }, []);
 
@@ -72,7 +73,7 @@ export function NewsPage() {
 
     const handleToggleFullscreen = () => {
       const now = Date.now();
-      if (now - lastToggleAt < 400) return;
+      if (now - lastToggleAt < 500) return;
       lastToggleAt = now;
 
       const doc = document as Document & {
@@ -95,11 +96,12 @@ export function NewsPage() {
       }
     };
 
-    window.addEventListener('click', handleToggleFullscreen);
+    // capture: true garante que o evento rode antes do Carousel bloquear
+    window.addEventListener('pointerup', handleToggleFullscreen, true);
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.removeEventListener('click', handleToggleFullscreen);
+      window.removeEventListener('pointerup', handleToggleFullscreen, true);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [requestFull, exitFull]);
