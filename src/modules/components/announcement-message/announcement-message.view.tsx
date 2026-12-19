@@ -1,12 +1,7 @@
 import { LayoutGrid, Megaphone, Save, Send, Sliders } from 'lucide-react';
 import { memo, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -299,32 +294,48 @@ const AdminMessageArea = memo((props: Types) => {
               />
             </div>
           </div>
-                  <p className='mb-0 pb-0 text-xs font-medium text-zinc-800 dark:text-zinc-200' >Periodo de exibição</p>
-          <div className="flex gap-3 flex-col">
-            <div className="space-y-1">
+          <p className="mb-0 pb-0 text-xs font-medium text-zinc-800 dark:text-zinc-200">
+            Periodo de exibição
+          </p>
+          <div className="flex flex-col sm:flex-row sm:items-end gap-2 sm:gap-3">
+            <div className="flex-1 space-y-1">
+              <label
+                htmlFor="data-inicial"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-400"
+              >
+                Data inicial
+              </label>
               <Input
-                name="Data inicial"
-                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
+                id="data-inicial"
+                name="data_inicial"
+                type="date"
                 value={title}
                 onChange={handleTitleChange}
-                id="Data inicial"
-                type="date"
-                placeholder="digite a data inicial"
+                aria-label="Data inicial"
+                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
               />
             </div>
 
-            <p className='text-center'>
-               a
-            </p>
+            <span className="text-center text-xs text-zinc-500 dark:text-zinc-400 sm:pb-2 shrink-0">
+              a
+            </span>
 
-            <div className="space-y-1">
+            <div className="flex-1 space-y-1">
+              <label
+                htmlFor="data-finalizacao"
+                className="block text-[11px] font-medium text-zinc-600 dark:text-zinc-400"
+              >
+                Data de finalização
+              </label>
               <Input
-                name="data de finalização"
-                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
+                id="data-finalizacao"
+                name="data_finalizacao"
+                type="date"
                 value={url ?? ''}
                 onChange={(e) => setUrl(e.target.value)}
-                id="Data de finalização"
-                type="date"
+                aria-label="Data de finalização"
+                min={title || undefined}
+                className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md h-8 px-2.5 text-xs focus-visible:ring-1 focus-visible:ring-emerald-500"
               />
             </div>
           </div>

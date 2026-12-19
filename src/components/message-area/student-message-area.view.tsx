@@ -173,7 +173,7 @@ const StudentMessageArea = memo(
 
     return (
       <Card className="xl:col-span-2 bg-card text-card-foreground border border-border shadow-sm transform-gpu">
-    <CardHeader className="pb-6">
+        <CardHeader className="pb-6">
           <CardTitle className="flex items-center justify-between text-xl">
             <div className="flex items-center gap-4">
               <div
